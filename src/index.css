@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans TC", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", "Noto Sans TC", serif;
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    15%, 45%, 75% { transform: translateX(-4px); }
+    30%, 60%, 90% { transform: translateX(4px); }
+  }
+  --animate-shake: shake 0.42s ease-in-out;
+}
+
+@layer base {
+  body {
+    @apply bg-[#f7f8f5] text-slate-900 antialiased;
+  }
+  h1, h2 {
+    letter-spacing: -0.02em;
+  }
+}
+
+.scientific-name {
+  font-style: italic;
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.handwritten-name {
+  font-family: "Comic Sans MS", "Segoe Print", cursive, serif;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Custom subtle scrollbar for top navigation */
+.nav-scroll::-webkit-scrollbar {
+  height: 5px;
+}
+.nav-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.nav-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}

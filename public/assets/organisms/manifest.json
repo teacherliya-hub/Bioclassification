@@ -1,0 +1,452 @@
+{
+  "virus_sars": {
+    "id": "virus_sars",
+    "name": "新型冠狀病毒",
+    "image": "./assets/organisms/virus_sars.jpg",
+    "author": "NIAID-RML (https://www.niaid.nih.gov/ &amp; https://www.niaid.nih.gov/about/rock",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Novel_Coronavirus_SARS-CoV-2.jpg"
+  },
+  "lactobacillus": {
+    "id": "lactobacillus",
+    "name": "乳酸桿菌",
+    "image": "./assets/organisms/lactobacillus.jpg",
+    "author": "Photo Credit: Janice Carr Content Providers(s): CDC/Dr. Mike Miller",
+    "license": "Public domain",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Lactobacillus_sp_01.png"
+  },
+  "nostoc": {
+    "id": "nostoc",
+    "name": "念球藻",
+    "image": "./assets/organisms/nostoc.jpg",
+    "author": "YAMAMAYA",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Nostoc_commune.jpg"
+  },
+  "physarum": {
+    "id": "physarum",
+    "name": "黏菌",
+    "image": "./assets/organisms/physarum.jpg",
+    "author": "frankenstoen",
+    "license": "CC BY 2.5",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Physarum_polycephalum_plasmodium.jpg"
+  },
+  "amoeba": {
+    "id": "amoeba",
+    "name": "變形蟲",
+    "image": "./assets/organisms/amoeba.jpg",
+    "author": "SmallRex",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Amoeba_proteus_with_many_pseudopodia.jpg"
+  },
+  "paramecium": {
+    "id": "paramecium",
+    "name": "草履蟲",
+    "image": "./assets/organisms/paramecium.jpg",
+    "author": "Deuterostome",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Paramecium_caudatum_Ehrenberg,_1833.jpg"
+  },
+  "diatom": {
+    "id": "diatom",
+    "name": "矽藻",
+    "image": "./assets/organisms/diatom.jpg",
+    "author": "Prof. Gordon T. Taylor, Stony Brook University",
+    "license": "Public domain",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg"
+  },
+  "kelp": {
+    "id": "kelp",
+    "name": "昆布",
+    "image": "./assets/organisms/kelp.jpg",
+    "author": "freddy an",
+    "license": "CC0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Dasima_2.jpg"
+  },
+  "yeast": {
+    "id": "yeast",
+    "name": "酵母菌",
+    "image": "./assets/organisms/yeast.jpg",
+    "author": "Mogana Das Murtey and Patchamuthu Ramasamy",
+    "license": "CC BY 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Saccharomyces_cerevisiae_SEM.jpg"
+  },
+  "penicillium": {
+    "id": "penicillium",
+    "name": "青黴菌",
+    "image": "./assets/organisms/penicillium.jpg",
+    "author": "Wikimedia Commons Contributor",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Penicillium_Pengo.jpg"
+  },
+  "amanita": {
+    "id": "amanita",
+    "name": "毒蠅傘",
+    "image": "./assets/organisms/amanita.jpg",
+    "author": "Kieran Roy Powell",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Amanita_muscaria_Aberystwyth_2023.jpg"
+  },
+  "polytrichum": {
+    "id": "polytrichum",
+    "name": "土馬騌",
+    "image": "./assets/organisms/polytrichum.jpg",
+    "author": "Kristian Peters -- Fabelfroh 16:07, 31 December 2006 (UTC)",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Polytrichum_strictum.jpeg"
+  },
+  "sphaeropteris": {
+    "id": "sphaeropteris",
+    "name": "筆筒樹",
+    "image": "./assets/organisms/sphaeropteris.jpg",
+    "author": "Nakagami at Japanese Wikipedia",
+    "license": "Public domain",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Cyathea_lepifera_2.jpg"
+  },
+  "asplenium": {
+    "id": "asplenium",
+    "name": "鳥巢蕨",
+    "image": "./assets/organisms/asplenium.jpg",
+    "author": "Obsidian Soul",
+    "license": "CC0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Asplenium_nidus_(Bukidnon,_Philippines)_02.jpg"
+  },
+  "pinus_taiwanensis": {
+    "id": "pinus_taiwanensis",
+    "name": "臺灣二葉松",
+    "image": "./assets/organisms/pinus_taiwanensis.jpg",
+    "author": "柏翰 / ポーハン / POHAN on Flickr",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Pinus_taiwanensis_foliage.jpg"
+  },
+  "ginkgo": {
+    "id": "ginkgo",
+    "name": "銀杏",
+    "image": "./assets/organisms/ginkgo.jpg",
+    "author": "EecherplazGinkgo06.jpg: Cayambe derivative work: Ginkgotree (talk)",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:GINKGOBAUM-2.jpg"
+  },
+  "lilium": {
+    "id": "lilium",
+    "name": "百合",
+    "image": "./assets/organisms/lilium.jpg",
+    "author": "Sphl",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Lilium_formosanum_sphl.jpg"
+  },
+  "hibiscus": {
+    "id": "hibiscus",
+    "name": "朱槿",
+    "image": "./assets/organisms/hibiscus.jpg",
+    "author": "Andy / Andrew Fogg from near Cambridge, UK",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Hibiscus_Brilliant.jpg"
+  },
+  "sea_anemone": {
+    "id": "sea_anemone",
+    "name": "海葵",
+    "image": "./assets/organisms/sea_anemone.jpg",
+    "author": "Giacomo Merculiano",
+    "license": "Public domain",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Actiniaria.jpg"
+  },
+  "jellyfish": {
+    "id": "jellyfish",
+    "name": "水母",
+    "image": "./assets/organisms/jellyfish.jpg",
+    "author": "Luc Viatour",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Aurelia_aurita_(Cnidaria)_Luc_Viatour.jpg"
+  },
+  "planaria": {
+    "id": "planaria",
+    "name": "渦蟲",
+    "image": "./assets/organisms/planaria.jpg",
+    "author": "Eduard Solà",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Dugesia_subtentaculata_1.jpg"
+  },
+  "cuttlefish": {
+    "id": "cuttlefish",
+    "name": "烏賊",
+    "image": "./assets/organisms/cuttlefish.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Sepia_com%C3%BAn_(Sepia_officinalis),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-21,_DD_62.jpg"
+  },
+  "earthworm": {
+    "id": "earthworm",
+    "name": "蚯蚓",
+    "image": "./assets/organisms/earthworm.jpg",
+    "author": "Rosser1954",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Common_Earthworm_(Lumbricus_terrestris)_Cast_and_stalks,_Chapeltoun,_North_Ayrshire,_Scotland.jpg"
+  },
+  "silverfish": {
+    "id": "silverfish",
+    "name": "衣魚",
+    "image": "./assets/organisms/silverfish.jpg",
+    "author": "Christian Fischer",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:LepismaSaccharina.jpg"
+  },
+  "myrmarachne": {
+    "id": "myrmarachne",
+    "name": "蟻蛛",
+    "image": "./assets/organisms/myrmarachne.jpg",
+    "author": "Zygy",
+    "license": "CC0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Myrmarachne_formicaria_92685782.jpg"
+  },
+  "crab": {
+    "id": "crab",
+    "name": "螃蟹",
+    "image": "./assets/organisms/crab.jpg",
+    "author": "self",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Portunus_pelagicus_male.jpg"
+  },
+  "starfish": {
+    "id": "starfish",
+    "name": "海星",
+    "image": "./assets/organisms/starfish.jpg",
+    "author": "Hans Hillewaert",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Asterias_rubens.jpg"
+  },
+  "sea_cucumber": {
+    "id": "sea_cucumber",
+    "name": "海參",
+    "image": "./assets/organisms/sea_cucumber.jpg",
+    "author": "Philippe Bourjon",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Holothuria_pervicax_R%C3%A9union.jpg"
+  },
+  "shark": {
+    "id": "shark",
+    "name": "鯊魚",
+    "image": "./assets/organisms/shark.jpg",
+    "author": "Albert kok",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Grey5b.jpg"
+  },
+  "seahorse": {
+    "id": "seahorse",
+    "name": "海馬",
+    "image": "./assets/organisms/seahorse.jpg",
+    "author": "Henry Vandyke Carter",
+    "license": "Public domain",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Gray739-emphasizing-hippocampus.png"
+  },
+  "mudskipper": {
+    "id": "mudskipper",
+    "name": "彈塗魚",
+    "image": "./assets/organisms/mudskipper.jpg",
+    "author": "Sahat Ratmuangkhwang",
+    "license": "CC BY 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Periophthalmus_argentilineatus_Thailand.jpg"
+  },
+  "hynobius": {
+    "id": "hynobius",
+    "name": "山椒魚",
+    "image": "./assets/organisms/hynobius.jpg",
+    "author": "Allen Lyu",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Hynobius_formosanus_21661290.jpg"
+  },
+  "crocodile": {
+    "id": "crocodile",
+    "name": "鱷魚",
+    "image": "./assets/organisms/crocodile.jpg",
+    "author": "Obtained from Molly Ebersold of the St. Augustine Alligator Farm",
+    "license": "Public domain",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:SaltwaterCrocodile(%27Maximo%27).jpg"
+  },
+  "penguin": {
+    "id": "penguin",
+    "name": "企鵝",
+    "image": "./assets/organisms/penguin.jpg",
+    "author": "Ian Duffy from UK",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg"
+  },
+  "platypus": {
+    "id": "platypus",
+    "name": "鴨嘴獸",
+    "image": "./assets/organisms/platypus.jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Duck-billed_platypus_(Ornithorhynchus_anatinus)_Scottsdale.jpg"
+  },
+  "koala": {
+    "id": "koala",
+    "name": "無尾熊",
+    "image": "./assets/organisms/koala.jpg",
+    "author": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Koala_climbing_tree.jpg"
+  },
+  "whale": {
+    "id": "whale",
+    "name": "鯨",
+    "image": "./assets/organisms/whale.jpg",
+    "author": "Juan Cruzado Cortés",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Humpback_whale_breaching_off_Cabo_San_Lucas.jpg"
+  },
+  "whale_shark": {
+    "id": "whale_shark",
+    "name": "鯨鯊",
+    "image": "./assets/organisms/whale_shark.jpg",
+    "author": "Abe Khao Lak",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Similan_Dive_Center_-_great_whale_shark.jpg"
+  },
+  "cuckoo": {
+    "id": "cuckoo",
+    "name": "中杜鵑",
+    "image": "./assets/organisms/cuckoo.jpg",
+    "author": "Dibyendu Ash",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Himalayan_Cuckoo_Gnathang_Valley_East_Sikkim_India_23.09.2018.jpg"
+  },
+  "rhododendron": {
+    "id": "rhododendron",
+    "name": "玉山杜鵑",
+    "image": "./assets/organisms/rhododendron.jpg",
+    "author": "Latinboy",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Rhododendron_pseudochrysanthum.JPG"
+  },
+  "seal": {
+    "id": "seal",
+    "name": "斑海豹",
+    "image": "./assets/organisms/seal.jpg",
+    "author": "NOAA Fisheries",
+    "license": "Public domain",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Spotted_seal_mother_and_pup_in_the_Bering_Sea.jpg"
+  },
+  "sea_lion": {
+    "id": "sea_lion",
+    "name": "紐西蘭海獅",
+    "image": "./assets/organisms/sea_lion.jpg",
+    "author": "Pseudopanax at English Wikipedia",
+    "license": "Public domain",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Big_male_New_Zealand_Sea_Lion_walking_on_the_beach.jpg"
+  },
+  "walrus": {
+    "id": "walrus",
+    "name": "海象",
+    "image": "./assets/organisms/walrus.jpg",
+    "author": "Nixette",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Walrus_in_the_Russian_Arctic_National_Park,_Novaya_Zemlya_2015-2.jpg"
+  },
+  "manatee": {
+    "id": "manatee",
+    "name": "西印度海牛",
+    "image": "./assets/organisms/manatee.jpg",
+    "author": "Galen Rathbun",
+    "license": "Public domain",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Manatee_with_calf.PD_-_colour_corrected.jpg"
+  },
+  "ant": {
+    "id": "ant",
+    "name": "螞蟻",
+    "image": "./assets/organisms/ant.jpg",
+    "author": "Samantha Henneke from Seagrove, North Carolina, USA",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Red_Ant_-_March_2025.jpg"
+  },
+  "butterfly": {
+    "id": "butterfly",
+    "name": "蝴蝶",
+    "image": "./assets/organisms/butterfly.jpg",
+    "author": "Bodow",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Schwalbenschwanz_papilio_machaon.jpg"
+  },
+  "spider": {
+    "id": "spider",
+    "name": "蜘蛛",
+    "image": "./assets/organisms/spider.jpg",
+    "author": "Didier Descouens",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Araneus_diadematus_MHNT_Femelle_Fronton.jpg"
+  },
+  "crayfish": {
+    "id": "crayfish",
+    "name": "螯蝦",
+    "image": "./assets/organisms/crayfish.jpg",
+    "author": "No machine-readable author provided. MikeMurphy assumed (based on copyright clai",
+    "license": "Public domain",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Procambarus_clarkii.jpg"
+  },
+  "marchantia": {
+    "id": "marchantia",
+    "name": "地錢",
+    "image": "./assets/organisms/marchantia.jpg",
+    "author": "Holger Krisp",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Brunnenlebermoos_Marchantia_polymorpha_1.jpg"
+  },
+  "octopus": {
+    "id": "octopus",
+    "name": "章魚",
+    "image": "./assets/organisms/octopus.jpg",
+    "author": "H. Zell",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_03.jpg"
+  }
+}
