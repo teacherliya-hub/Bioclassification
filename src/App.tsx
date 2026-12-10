@@ -86,6 +86,7 @@ export default function App() {
   const [bestScores, setBestScores] = useState<Record<string, number>>(initial.bestScores);
 
   const [teacherMode, setTeacherMode] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
   const [showUnlockToast, setShowUnlockToast] = useState<StageId | null>(null);
   const [creditsOpen, setCreditsOpen] = useState(false);
 
@@ -184,7 +185,12 @@ export default function App() {
   };
 
   const handleResetProgress = () => {
-    if (!window.confirm('確定要清除所有學習進度與積分，從第 1 關重新開始嗎？')) return;
+    if (!confirmReset) {
+      setConfirmReset(true);
+      window.setTimeout(() => setConfirmReset(false), 4000);
+      return;
+    }
+    setConfirmReset(false);
     clearProgress();
     setActiveTab('home');
     setUnlockedTabs(['home']);
@@ -197,13 +203,7 @@ export default function App() {
   };
 
   const toggleTeacherMode = () => {
-    if (!teacherMode) {
-      const ok = window.confirm('開啟「教師演示模式」將暫時解鎖全部 16 關卡供投影跳頁示範，確定開啟嗎？');
-      if (!ok) return;
-      setTeacherMode(true);
-    } else {
-      setTeacherMode(false);
-    }
+    setTeacherMode((prev) => !prev);
   };
 
   const progressPct = Math.round((completedTabs.length / 15) * 100);
@@ -378,9 +378,12 @@ export default function App() {
             <button
               type="button"
               onClick={handleResetProgress}
-              className="inline-flex items-center gap-1 font-bold text-slate-400 hover:text-rose-600"
+              className={cn(
+                'inline-flex items-center gap-1 font-bold transition-colors',
+                confirmReset ? 'text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200' : 'text-slate-400 hover:text-rose-600'
+              )}
             >
-              <RotateCcw size={13} /> 清除進度
+              <RotateCcw size={13} /> {confirmReset ? '再點一次確認清除' : '清除進度'}
             </button>
           </div>
         </div>
