@@ -10,6 +10,17 @@ import {
   TaskBadge,
   WarningHintCard,
 } from '../components/SharedUI';
+import { TaxonomyHierarchySVG } from '../components/OriginalSVGs';
+import { getOrganismById } from '../data/organisms';
+
+const FIG_3_11_ANIMALS = [
+  { id: 'gray_wolf', badge: '基準物種（犬屬・灰狼種）' },
+  { id: 'coyote', badge: '與灰狼同「屬」' },
+  { id: 'red_fox', badge: '與灰狼同「科」' },
+  { id: 'brown_bear', badge: '與灰狼同「目」' },
+  { id: 'orca', badge: '與灰狼同「綱」' },
+  { id: 'asian_toad', badge: '與灰狼同「門」' },
+];
 
 const MYTH_CARDS = [
   {
@@ -249,6 +260,30 @@ export default function Stage02Taxonomy({ onComplete, onScore }: StageProps) {
           <TaskBadge type="required" label="必做 1｜觀念複習" />
           <h2 className="text-xl font-black text-slate-900">迷思破除卡：什麼才算「同一種」？（P.74 圖 3-10）</h2>
         </div>
+
+        {/* CC real photos for Fig 3-10 (Zebra & Donkey) */}
+        <div className="grid sm:grid-cols-2 gap-4">
+          {['zebra', 'donkey'].map((orgId) => {
+            const org = getOrganismById(orgId);
+            return (
+              <div key={orgId} className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 flex items-center gap-3 p-3">
+                <img
+                  src={org.image}
+                  alt={org.name}
+                  className="w-24 h-20 object-cover rounded-xl shrink-0 border border-slate-200"
+                />
+                <div className="min-w-0">
+                  <p className="font-black text-slate-900 text-sm">{org.name}</p>
+                  <p className="text-xs scientific-name text-slate-500">{org.scientificName}</p>
+                  <p className="text-[11px] text-slate-500 mt-1">
+                    {org.textbookRef}｜{org.license}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
         <div className="space-y-4">
           {MYTH_CARDS.map((card) => {
             const ok = mythCorrect.has(card.id);
@@ -358,11 +393,30 @@ export default function Stage02Taxonomy({ onComplete, onScore }: StageProps) {
           )}
         </div>
 
-        {/* 2b Kinship */}
+        {/* 2b Kinship + Original SVG + 6 CC Photos */}
         <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
           <p className="font-bold text-slate-900 text-sm sm:text-base">
-            步驟 B：依據課本圖 3-11，灰狼與「郊狼」同屬犬屬、與「赤狐」同屬犬科、與「棕熊」同屬食肉目、與「虎鯨」同屬哺乳綱。請問與灰狼親緣<strong>最近</strong>與<strong>最遠</strong>的動物各是誰？
+            步驟 B：請觀察下方分類階層圖解與物種照片（對齊課本圖 3-11），判斷與灰狼親緣<strong>最近</strong>與<strong>最遠</strong>的動物各是誰？
           </p>
+
+          <TaxonomyHierarchySVG />
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            {FIG_3_11_ANIMALS.map((item) => {
+              const org = getOrganismById(item.id);
+              return (
+                <div key={item.id} className="rounded-xl overflow-hidden bg-white border border-slate-200 flex flex-col">
+                  <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
+                    <img src={org.image} alt={org.name} className="w-full h-full object-cover" />
+                  </div>
+                  <div className="p-2 text-center space-y-0.5">
+                    <p className="font-black text-slate-900 text-xs">{org.name}</p>
+                    <p className="text-[10px] font-bold text-indigo-700 leading-tight">{item.badge}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
           <div className="grid sm:grid-cols-2 gap-4">
             <label className="space-y-1.5 text-sm font-bold text-slate-700">
               <span>與灰狼親緣最近：</span>

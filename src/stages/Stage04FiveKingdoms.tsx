@@ -9,7 +9,7 @@ import {
   SectionHeader,
   TaskBadge,
 } from '../components/SharedUI';
-import { VirusStructureSVG } from '../components/OriginalSVGs';
+import { VirusStructureSVG, FiveKingdomsFlowSVG } from '../components/OriginalSVGs';
 
 const KINGDOM_SLOTS = [
   {
@@ -171,8 +171,10 @@ export default function Stage04FiveKingdoms({ onComplete, onScore }: StageProps)
           <h2 className="text-xl font-black text-slate-900">五界＋病毒大分類歸位</h2>
         </div>
         <p className="text-sm text-slate-600">
-          依循「有無細胞構造 → 有無細胞核 → 植物／真菌／動物 → 其餘真核歸原生生物界」的邏輯，把 6 張身分卡放進正確位置：
+          依循下方分類決策樹的邏輯，把 6 張身分卡放進正確位置：
         </p>
+
+        <FiveKingdomsFlowSVG />
 
         <div className="space-y-3">
           {KINGDOM_SLOTS.map((slot, idx) => {

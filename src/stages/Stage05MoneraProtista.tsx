@@ -9,6 +9,7 @@ import {
   SectionHeader,
   TaskBadge,
 } from '../components/SharedUI';
+import { ProtozoaMovementSVG } from '../components/OriginalSVGs';
 
 const PROTOZOA_ITEMS = [
   { id: 'p1', name: '變形蟲', answer: '偽足', desc: '伸出細胞質流動前進與捕食' },
@@ -157,6 +158,8 @@ export default function Stage05MoneraProtista({ onComplete, onScore }: StageProp
           <TaskBadge type="required" label="必做 2" />
           <h2 className="text-xl font-black text-slate-900">顯微鏡運動構造 ＆ 生活應用配對</h2>
         </div>
+
+        <ProtozoaMovementSVG />
 
         <div className="grid md:grid-cols-2 gap-6">
           {/* Protozoa movement */}

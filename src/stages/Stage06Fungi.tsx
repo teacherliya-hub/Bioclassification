@@ -9,6 +9,7 @@ import {
   SectionHeader,
   TaskBadge,
 } from '../components/SharedUI';
+import { FungiComparisonSVG } from '../components/OriginalSVGs';
 
 const FUNGI_ROWS = [
   { id: 'f_yeast', name: '酵母菌', cellCount: '單細胞', shape: '橢圓形（無菌絲）', repro: '出芽生殖（部分分裂）', use: '釀酒與製作麵包' },
@@ -124,8 +125,10 @@ export default function Stage06Fungi({ onComplete, onScore }: StageProps) {
           <h2 className="text-xl font-black text-slate-900">課本 P.85 隨堂筆記：三類真菌比一比</h2>
         </div>
         <p className="text-sm text-slate-600">
-          三類真菌都「<strong>有細胞壁、無葉綠體</strong>」。請完成下表的單／多細胞與主要生殖方式比較：
+          三類真菌都「<strong>有細胞壁、無葉綠體</strong>」。先觀察下方構造對照圖，再完成下表的單／多細胞與主要生殖方式比較：
         </p>
+
+        <FungiComparisonSVG />
 
         <div className="overflow-x-auto">
           <table className="w-full text-sm border border-slate-200 rounded-2xl overflow-hidden">

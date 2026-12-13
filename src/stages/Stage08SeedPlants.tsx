@@ -11,7 +11,7 @@ import {
   SectionHeader,
   TaskBadge,
 } from '../components/SharedUI';
-import { MonocotDicotSVG } from '../components/OriginalSVGs';
+import { MonocotDicotSVG, PlantDichotomyAndSeedSVG } from '../components/OriginalSVGs';
 
 const P95_TRAITS = ['根', '莖', '葉', '花粉（管）', '毬果', '花', '果實', '種子'];
 const P95_EXPECTED: Record<string, string[]> = {
@@ -193,11 +193,9 @@ export default function Stage08SeedPlants({ onComplete, onScore }: StageProps) {
           <TaskBadge type="required" label="必做 2" />
           <h2 className="text-xl font-black text-slate-900">課本 P.95 隨堂筆記：植物界特徵勾選矩陣</h2>
         </div>
-        <div className="p-4 rounded-2xl bg-green-50/70 border border-green-200 text-xs sm:text-sm text-green-950 font-bold">
-          🌲 分類檢索速查（圖 3-25）：無維管束 → <strong>蘚苔</strong> ｜ 有維管束無種子 → <strong>蕨類</strong> ｜ 有種子無果實 → <strong>裸子</strong> ｜ 有種子有果實 → <strong>被子</strong>
-        </div>
+        <PlantDichotomyAndSeedSVG />
         <p className="text-sm text-slate-600">
-          請依課本 P.95 勾選各類植物具有的構造（提示：蘚苔植物沒有真正的根、莖、葉，所以該列全部空白；裸子植物大多具毬果請勾選）：
+          請依課本 P.95 與上方圖解勾選各類植物具有的構造（提示：蘚苔植物沒有真正的根、莖、葉，所以該列全部空白；裸子植物大多具毬果請勾選）：
         </p>
 
         <div className="overflow-x-auto">

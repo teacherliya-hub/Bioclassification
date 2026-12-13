@@ -448,5 +448,77 @@
     "license": "CC BY-SA 3.0",
     "source": "Wikimedia Commons",
     "url": "https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_03.jpg"
+  },
+  "gray_wolf": {
+    "id": "gray_wolf",
+    "name": "灰狼",
+    "image": "./assets/organisms/gray_wolf.jpg",
+    "author": "User:Mas3cf",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Eurasian_wolf_2.jpg"
+  },
+  "coyote": {
+    "id": "coyote",
+    "name": "郊狼",
+    "image": "./assets/organisms/coyote.jpg",
+    "author": "Yathin S Krishnappa",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:2009-Coyote-Yosemite.jpg"
+  },
+  "red_fox": {
+    "id": "red_fox",
+    "name": "赤狐",
+    "image": "./assets/organisms/red_fox.jpg",
+    "author": "ClaudiaTen",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_(4%C3%973).jpg"
+  },
+  "brown_bear": {
+    "id": "brown_bear",
+    "name": "棕熊",
+    "image": "./assets/organisms/brown_bear.jpg",
+    "author": "Yathin S Krishnappa",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:2010-kodiak-bear-1.jpg"
+  },
+  "orca": {
+    "id": "orca",
+    "name": "虎鯨",
+    "image": "./assets/organisms/orca.jpg",
+    "author": "Robert Pittman",
+    "license": "Public domain",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Killerwhales_jumping.jpg"
+  },
+  "zebra": {
+    "id": "zebra",
+    "name": "平原斑馬",
+    "image": "./assets/organisms/zebra.jpg",
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:011_Plains_zebra_eye_close-up_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg"
+  },
+  "donkey": {
+    "id": "donkey",
+    "name": "非洲野驢",
+    "image": "./assets/organisms/donkey.jpg",
+    "author": "Adrian Pingstone",
+    "license": "Public domain",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Donkey_in_Clovelly,_North_Devon,_England.jpg"
+  },
+  "asian_toad": {
+    "id": "asian_toad",
+    "name": "黑眶蟾蜍",
+    "image": "./assets/organisms/asian_toad.jpg",
+    "author": "LiCheng Shih",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Duttaphrynus_melanostictus_at_Niaosong_Wetland_Park,_Kaohsiung_2022-01-23_(cropped).jpg"
   }
 }

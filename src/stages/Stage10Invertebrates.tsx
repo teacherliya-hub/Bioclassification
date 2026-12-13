@@ -11,6 +11,7 @@ import {
   SectionHeader,
   TaskBadge,
 } from '../components/SharedUI';
+import { ArthropodAnatomySVG } from '../components/OriginalSVGs';
 
 const MARINE_IMPOSTORS = [
   { id: 'jellyfish', name: '水母', answer: '刺絲胞動物門', note: '觸手具有刺絲胞，無脊椎骨' },
@@ -190,6 +191,7 @@ export default function Stage10Invertebrates({ onComplete, onScore }: StageProps
 
       {/* Optional Bonus: Insect Detective (per teacher's review!) */}
       <OptionalBonusBox title="昆蟲偵探社：螞蟻 vs 蟻蛛（P.101–102）" completed={detDone}>
+        <ArthropodAnatomySVG />
         <div className="overflow-x-auto">
           <table className="w-full text-xs sm:text-sm bg-white rounded-2xl overflow-hidden border border-amber-200">
             <thead className="bg-amber-100/80 text-amber-950 font-black">
