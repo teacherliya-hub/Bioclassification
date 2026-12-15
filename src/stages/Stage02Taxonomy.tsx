@@ -6,6 +6,7 @@ import {
   CompleteButton,
   FillInTheBlank,
   FillInTheBlankGroup,
+  ScientificText,
   SectionHeader,
   TaskBadge,
   WarningHintCard,
@@ -73,46 +74,46 @@ const ER_TASK_A = [
   },
   {
     id: 's2_era_3',
-    caseLabel: '【113 會考達 B 題】杜鵑花科（Ericaceae）的金毛杜鵑學名為 Rhododendron oldhamii',
+    caseLabel: '【113 會考達 B 題】杜鵑花科（Ericaceae）的金毛杜鵑學名為 *Rhododendron oldhamii*',
     q: '若想依學名搜尋與金毛杜鵑「同屬但不同種」的植物，應查詢哪一項？',
     options: [
       '學名第一個字為 Ericaceae 的植物',
-      '學名第二個字為 oldhamii 的植物',
-      '學名第一個字為 Rhododendron 的植物（且第二字不同）',
-      '學名完全為 Rhododendron oldhamii 的植物',
+      '學名第二個字為 *oldhamii* 的植物',
+      '學名第一個字為 *Rhododendron* 的植物（且第二字不同）',
+      '學名完全為 *Rhododendron oldhamii* 的植物',
     ],
-    answer: '學名第一個字為 Rhododendron 的植物（且第二字不同）',
+    answer: '學名第一個字為 *Rhododendron* 的植物（且第二字不同）',
     hint: 'Ericaceae 是「科名」，不是學名的一部分！找同屬不同種要看學名的第一個字（屬名）。',
   },
   {
     id: 's2_era_4',
     caseLabel: '下列四種印刷寫法，哪一個完全符合林奈二名法規範？',
     q: '請點選正確的印刷格式：',
-    options: ['Homo Sapiens（斜體）', 'Homo sapiens（正體）', 'Homo sapiens（斜體）', 'homo sapiens（斜體）'],
-    answer: 'Homo sapiens（斜體）',
+    options: ['*Homo Sapiens*（斜體）', 'Homo sapiens（正體）', '*Homo sapiens*（斜體）', '*homo sapiens*（斜體）'],
+    answer: '*Homo sapiens*（斜體）',
   },
 ];
 
 const ER_TASK_B = [
   {
     id: 's2_erb_1',
-    q: '（課本 P.73 探究提問）已知 4 種生物學名：中白鷺（Ardea intermedia）、山月桃（Alpinia intermedia）、蒼鷺（Ardea cinerea）、灰甲澤蟹（Geothelphusa cinerea）。哪兩種生物親緣關係最接近？',
+    q: '（課本 P.73 探究提問）已知 4 種生物學名：中白鷺（*Ardea intermedia*）、山月桃（*Alpinia intermedia*）、蒼鷺（*Ardea cinerea*）、灰甲澤蟹（*Geothelphusa cinerea*）。哪兩種生物親緣關係最接近？',
     options: [
-      '中白鷺與山月桃（因種小名皆為 intermedia）',
-      '中白鷺與蒼鷺（因屬名皆為 Ardea）',
-      '蒼鷺與灰甲澤蟹（因種小名皆為 cinerea）',
+      '中白鷺與山月桃（因種小名皆為 *intermedia*）',
+      '中白鷺與蒼鷺（因屬名皆為 *Ardea*）',
+      '蒼鷺與灰甲澤蟹（因種小名皆為 *cinerea*）',
     ],
-    answer: '中白鷺與蒼鷺（因屬名皆為 Ardea）',
+    answer: '中白鷺與蒼鷺（因屬名皆為 *Ardea*）',
   },
   {
     id: 's2_erb_2',
-    q: '（課本圖 3-9）臺灣金線蓮（Anoectochilus formosanus）與臺灣朱雀（Carpodacus formosanus）學名皆含 formosanus，何者正確？',
+    q: '（課本圖 3-9）臺灣金線蓮（*Anoectochilus formosanus*）與臺灣朱雀（*Carpodacus formosanus*）學名皆含 *formosanus*，何者正確？',
     options: [
       '兩者同種且同屬',
       '兩者種小名相同，因此親緣關係非常接近',
-      'formosanus 只是描述產地（臺灣的）的種小名，屬名不同無法判斷親緣接近',
+      '*formosanus* 只是描述產地（臺灣的）的種小名，屬名不同無法判斷親緣接近',
     ],
-    answer: 'formosanus 只是描述產地（臺灣的）的種小名，屬名不同無法判斷親緣接近',
+    answer: '*formosanus* 只是描述產地（臺灣的）的種小名，屬名不同無法判斷親緣接近',
   },
   {
     id: 's2_erb_3',
@@ -261,21 +262,49 @@ export default function Stage02Taxonomy({ onComplete, onScore }: StageProps) {
           <h2 className="text-xl font-black text-slate-900">迷思破除卡：什麼才算「同一種」？（P.74 圖 3-10）</h2>
         </div>
 
-        {/* CC real photos for Fig 3-10 (Zebra & Donkey) */}
-        <div className="grid sm:grid-cols-2 gap-4">
-          {['zebra', 'donkey'].map((orgId) => {
+        {/* CC real photos for Fig 3-10 (Zebra × Donkey → Zonkey) */}
+        <div className="grid sm:grid-cols-3 gap-4">
+          {[
+            { orgId: 'zebra', tag: '親代 1', note: '' },
+            { orgId: 'donkey', tag: '× 親代 2', note: '' },
+            { orgId: 'zonkey', tag: '→ 雜交後代', note: '通常無生殖能力' },
+          ].map(({ orgId, tag, note }) => {
             const org = getOrganismById(orgId);
+            const isHybrid = orgId === 'zonkey';
             return (
-              <div key={orgId} className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 flex items-center gap-3 p-3">
-                <img
-                  src={org.image}
-                  alt={org.name}
-                  className="w-28 h-20 object-contain bg-slate-100 rounded-xl shrink-0 border border-slate-200"
-                />
-                <div className="min-w-0">
-                  <p className="font-black text-slate-900 text-sm">{org.name}</p>
+              <div
+                key={orgId}
+                className={cn(
+                  'rounded-2xl overflow-hidden border flex flex-col',
+                  isHybrid ? 'border-amber-300 bg-amber-50/60' : 'border-slate-200 bg-slate-50'
+                )}
+              >
+                <div className="aspect-[4/3] w-full bg-slate-100 overflow-hidden relative">
+                  <img
+                    src={org.image}
+                    alt={org.name}
+                    className="w-full h-full object-contain"
+                  />
+                  <span
+                    className={cn(
+                      'absolute top-2 left-2 text-[11px] font-black px-2 py-0.5 rounded-md',
+                      isHybrid ? 'bg-amber-600 text-white' : 'bg-slate-800/80 text-white'
+                    )}
+                  >
+                    {tag}
+                  </span>
+                </div>
+                <div className="p-3 space-y-0.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="font-black text-slate-900 text-sm">{org.name}</p>
+                    {note && (
+                      <span className="text-[10px] font-black text-rose-700 bg-rose-100 px-1.5 py-0.5 rounded">
+                        {note}
+                      </span>
+                    )}
+                  </div>
                   <p className="text-xs scientific-name text-slate-500">{org.scientificName}</p>
-                  <p className="text-[11px] text-slate-500 mt-1">
+                  <p className="text-[11px] text-slate-500">
                     {org.textbookRef}｜{org.license}
                   </p>
                 </div>
@@ -490,8 +519,12 @@ export default function Stage02Taxonomy({ onComplete, onScore }: StageProps) {
             const fails = erAWrong[item.id] || 0;
             return (
               <div key={item.id} className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                <p className="text-xs font-black text-indigo-600">{item.caseLabel}</p>
-                <p className="font-bold text-slate-900">A{i + 1}. {item.q}</p>
+                <p className="text-xs font-black text-indigo-600">
+                  <ScientificText text={item.caseLabel} />
+                </p>
+                <p className="font-bold text-slate-900">
+                  A{i + 1}. <ScientificText text={item.q} />
+                </p>
                 <div className="grid sm:grid-cols-2 gap-2">
                   {item.options.map((opt) => (
                     <button
@@ -506,7 +539,7 @@ export default function Stage02Taxonomy({ onComplete, onScore }: StageProps) {
                           : 'bg-white border-slate-200 text-slate-700 hover:border-indigo-400'
                       )}
                     >
-                      {opt} {ok && opt === item.answer && '✓'}
+                      <ScientificText text={opt} /> {ok && opt === item.answer && '✓'}
                     </button>
                   ))}
                 </div>
@@ -529,7 +562,9 @@ export default function Stage02Taxonomy({ onComplete, onScore }: StageProps) {
             const fails = erBWrong[item.id] || 0;
             return (
               <div key={item.id} className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                <p className="font-bold text-slate-900 leading-relaxed">B{i + 1}. {item.q}</p>
+                <p className="font-bold text-slate-900 leading-relaxed">
+                  B{i + 1}. <ScientificText text={item.q} />
+                </p>
                 {item.hasTable && (
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm bg-white rounded-xl overflow-hidden border border-slate-200">
@@ -541,10 +576,10 @@ export default function Stage02Taxonomy({ onComplete, onScore }: StageProps) {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100">
-                        <tr><td className="p-2.5 font-bold">Lil-1</td><td className="p-2.5">百合科</td><td className="p-2.5 scientific-name">Tricyrtis formosana（臺灣油點草）</td></tr>
-                        <tr><td className="p-2.5 font-bold">Lil-2</td><td className="p-2.5">百合科</td><td className="p-2.5 scientific-name">Lilium formosanum（臺灣百合）</td></tr>
-                        <tr><td className="p-2.5 font-bold">Lil-3</td><td className="p-2.5">百合科</td><td className="p-2.5 scientific-name">Lilium longiflorum（鐵炮百合）</td></tr>
-                        <tr><td className="p-2.5 font-bold">Myr-6</td><td className="p-2.5">桃金孃科</td><td className="p-2.5 scientific-name">Syzygium formosanum（臺灣赤楠）</td></tr>
+                        <tr><td className="p-2.5 font-bold">Lil-1</td><td className="p-2.5">百合科</td><td className="p-2.5"><span className="scientific-name">Tricyrtis formosana</span>（臺灣油點草）</td></tr>
+                        <tr><td className="p-2.5 font-bold">Lil-2</td><td className="p-2.5">百合科</td><td className="p-2.5"><span className="scientific-name">Lilium formosanum</span>（臺灣百合）</td></tr>
+                        <tr><td className="p-2.5 font-bold">Lil-3</td><td className="p-2.5">百合科</td><td className="p-2.5"><span className="scientific-name">Lilium longiflorum</span>（鐵炮百合）</td></tr>
+                        <tr><td className="p-2.5 font-bold">Myr-6</td><td className="p-2.5">桃金孃科</td><td className="p-2.5"><span className="scientific-name">Syzygium formosanum</span>（臺灣赤楠）</td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -563,7 +598,7 @@ export default function Stage02Taxonomy({ onComplete, onScore }: StageProps) {
                           : 'bg-white border-slate-200 text-slate-700 hover:border-indigo-400'
                       )}
                     >
-                      {opt} {ok && opt === item.answer && '✓'}
+                      <ScientificText text={opt} /> {ok && opt === item.answer && '✓'}
                     </button>
                   ))}
                 </div>

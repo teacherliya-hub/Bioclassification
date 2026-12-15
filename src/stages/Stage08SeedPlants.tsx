@@ -180,8 +180,8 @@ export default function Stage08SeedPlants({ onComplete, onScore }: StageProps) {
           <p>
             2. 裸子植物（如臺灣二葉松、蘇鐵、紅檜）常見的生殖構造為雌雄
             <FillInTheBlank qid="s8_b3" options={['花朵', '果實', '毬果']} correct="毬果" />
-            ，受精後形成的種子裸露在外，沒有被
-            <FillInTheBlank qid="s8_b4" options={['種皮', '葉片', '果實']} correct="果實" />
+            ，受精後形成的種子裸露在外，
+            <FillInTheBlank qid="s8_b4" options={['有果實', '沒有果實', '沒有種皮']} correct="沒有果實" />
             包覆。
           </p>
         </FillInTheBlankGroup>

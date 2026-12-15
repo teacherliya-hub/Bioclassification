@@ -82,7 +82,7 @@ export default function Stage16Submit({
   return (
     <div className="max-w-xl mx-auto space-y-8">
       <SectionHeader
-        badge="第 16 關｜成績結算（開放式 GAS 架構）"
+        badge="第 15 關｜成績結算（開放式 GAS 架構）"
         title="結算與上傳探險積分"
         subtitle="填寫學校、班級與座號即可上傳至老師的 Google 試算表，不收集真實姓名。"
         icon={<Trophy size={28} />}

@@ -31,8 +31,10 @@ import { clearProgress, loadProgress, saveProgress } from './lib/storage';
 import {
   ALL_ORGANISMS,
   ANIMAL_CATEGORIES,
+  ANIMAL_CATEGORY_COLUMNS,
   ANIMAL_ORGANISMS,
   MICRO_PLANT_CATEGORIES,
+  MICRO_PLANT_CATEGORY_COLUMNS,
   MICRO_PLANT_ORGANISMS,
 } from './data/organisms';
 import { PhotoCreditsModal } from './components/SharedUI';
@@ -51,7 +53,6 @@ import Stage10Invertebrates from './stages/Stage10Invertebrates';
 import Stage11Vertebrates from './stages/Stage11Vertebrates';
 import Stage13Comparison from './stages/Stage13Comparison';
 import Stage14Final from './stages/Stage14Final';
-import Stage15AIChallenge from './stages/Stage15AIChallenge';
 import Stage16Submit from './stages/Stage16Submit';
 
 const ICON_MAP: Record<string, React.ComponentType<{ size?: number }>> = {
@@ -153,15 +154,15 @@ export default function App() {
       setCompletedTabs((p) => [...p, currentId]);
     }
 
-    // Completing Stage 14 (final) unlocks all 4 endgame tabs at once!
+    // Completing Stage 14 (final) unlocks all 3 endgame tabs at once!
     if (currentId === 'final') {
-      const endgame: StageId[] = ['ai-challenge', 'submit', 'organism-challenge', 'trait-challenge'];
+      const endgame: StageId[] = ['submit', 'organism-challenge', 'trait-challenge'];
       const toAdd = endgame.filter((id) => !unlockedTabs.includes(id));
       if (toAdd.length > 0) {
         setUnlockedTabs((p) => [...p, ...toAdd]);
       }
-      triggerUnlockToast('ai-challenge');
-      setActiveTab('ai-challenge');
+      triggerUnlockToast('submit');
+      setActiveTab('submit');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -206,7 +207,7 @@ export default function App() {
     setTeacherMode((prev) => !prev);
   };
 
-  const progressPct = Math.round((completedTabs.length / 15) * 100);
+  const progressPct = Math.round((completedTabs.length / 14) * 100);
 
   const renderCurrentStage = () => {
     switch (activeTab) {
@@ -231,10 +232,11 @@ export default function App() {
           <ImageMatchRelay
             badge="第 9 關｜中繼站一（防亂猜錯題重練）"
             title="微觀世界與植物圖鑑挑戰"
-            subtitle="辨識 19 種病毒、原核、原生、真菌與植物代表。答錯會顯示原因並退回佇列尾端重新洗牌選項！"
+            subtitle="辨識 19 種病毒、原核、原生、真菌與植物代表。選項依課本順序固定排列，答錯會顯示原因並退回佇列尾端重練！"
             iconType="micro-plant"
             organisms={MICRO_PLANT_ORGANISMS}
             categories={MICRO_PLANT_CATEGORIES}
+            optionColumns={MICRO_PLANT_CATEGORY_COLUMNS}
             accentColor="text-teal-700"
             qidPrefix="relay1"
             onComplete={() => unlockNext('relay-micro-plant')}
@@ -250,10 +252,11 @@ export default function App() {
           <ImageMatchRelay
             badge="第 12 關｜中繼站二（防亂猜錯題重練）"
             title="動物王國圖鑑挑戰"
-            subtitle="辨識 20 種無脊椎與脊椎代表動物（含衣魚、蟻蛛、海馬、山椒魚、企鵝、鴨嘴獸等易錯明星）！"
+            subtitle="辨識 20 種無脊椎與脊椎代表動物（左欄無脊椎六大門、右欄脊椎動物六大類，依課本順序固定排列）！"
             iconType="animal"
             organisms={ANIMAL_ORGANISMS}
             categories={ANIMAL_CATEGORIES}
+            optionColumns={ANIMAL_CATEGORY_COLUMNS}
             accentColor="text-rose-700"
             qidPrefix="relay2"
             onComplete={() => unlockNext('relay-animals')}
@@ -264,8 +267,6 @@ export default function App() {
         return <Stage13Comparison onComplete={() => unlockNext('comparison')} onScore={handleScore} />;
       case 'final':
         return <Stage14Final onComplete={() => unlockNext('final')} onScore={handleScore} />;
-      case 'ai-challenge':
-        return <Stage15AIChallenge onComplete={() => setActiveTab('submit')} onScore={handleScore} />;
       case 'submit':
         return <Stage16Submit score={explorerScore} onReset={handleResetProgress} />;
       case 'organism-challenge':
@@ -352,7 +353,7 @@ export default function App() {
       <footer className="border-t border-slate-200 bg-white/80 py-5 px-4 text-xs text-slate-500">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="font-medium">
-            國一下「生物分類」16 關互動學習網 ｜ 對齊 114 翰林 CH3（3-2～3-5）與 116 會考達 B 講義
+            國一下「生物分類」15 關互動學習網 ｜ 對齊 114 翰林 CH3（3-2～3-5）與 116 會考達 B 講義
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <button

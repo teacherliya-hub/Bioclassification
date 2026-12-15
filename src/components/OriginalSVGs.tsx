@@ -464,8 +464,8 @@ export function TaxonomyHierarchySVG() {
 export function FiveKingdomsFlowSVG() {
   return (
     <div className="bg-white rounded-2xl p-4 border border-sky-100">
-      <svg viewBox="0 0 740 315" className="w-full h-auto" role="img" aria-label="五界分類系統與病毒分類決策樹">
-        <rect x="0" y="0" width="740" height="315" rx="14" fill="#f8fafc" />
+      <svg viewBox="0 0 740 340" className="w-full h-auto" role="img" aria-label="五界分類系統與病毒分類決策樹">
+        <rect x="0" y="0" width="740" height="340" rx="14" fill="#f8fafc" />
         <text x="370" y="24" textAnchor="middle" fontSize="14" fontWeight="900" fill="#0f172a">
           五界分類系統 ＋ 病毒 分類決策樹
         </text>
@@ -476,60 +476,78 @@ export function FiveKingdomsFlowSVG() {
           是否具有「細胞構造」？
         </text>
 
-        {/* Left branch: NO -> Virus */}
-        <path d="M245 56 L112 56 L112 108" fill="none" stroke="#e11d48" strokeWidth="2.5" />
-        <rect x="135" y="44" width="60" height="22" rx="11" fill="#ffe4e6" />
-        <text x="165" y="59" textAnchor="middle" fontSize="12" fontWeight="900" fill="#be123c">無細胞</text>
+        {/* Left branch: NO -> Virus (outside Five Kingdoms) */}
+        <path d="M245 56 L103 56 L103 114" fill="none" stroke="#e11d48" strokeWidth="2.5" />
+        <rect x="132" y="45" width="60" height="22" rx="11" fill="#ffe4e6" />
+        <text x="162" y="60" textAnchor="middle" fontSize="12" fontWeight="900" fill="#be123c">無細胞</text>
 
-        <rect x="22" y="108" width="180" height="74" rx="12" fill="#fff1f2" stroke="#e11d48" strokeWidth="2.2" />
-        <text x="112" y="132" textAnchor="middle" fontSize="14" fontWeight="900" fill="#be123c">病毒（界外）</text>
-        <text x="112" y="152" textAnchor="middle" fontSize="12" fontWeight="700" fill="#881337">蛋白質外殼＋遺傳物質</text>
-        <text x="112" y="170" textAnchor="middle" fontSize="12" fontWeight="700" fill="#881337">須在活細胞內才能增殖</text>
+        <rect x="16" y="114" width="174" height="78" rx="12" fill="#fff1f2" stroke="#e11d48" strokeWidth="2.2" />
+        <text x="103" y="139" textAnchor="middle" fontSize="14" fontWeight="900" fill="#be123c">病毒（界外）</text>
+        <text x="103" y="160" textAnchor="middle" fontSize="12" fontWeight="700" fill="#881337">蛋白質外殼＋遺傳物質</text>
+        <text x="103" y="178" textAnchor="middle" fontSize="12" fontWeight="700" fill="#881337">須在活細胞內才能增殖</text>
+
+        {/* Five Kingdoms dashed enclosure */}
+        <rect
+          x="208"
+          y="96"
+          width="522"
+          height="204"
+          rx="16"
+          fill="#f0f9ff"
+          fillOpacity="0.65"
+          stroke="#0284c7"
+          strokeWidth="2"
+          strokeDasharray="6 4"
+        />
+        <rect x="220" y="85" width="146" height="22" rx="11" fill="#0284c7" />
+        <text x="293" y="100" textAnchor="middle" fontSize="11.5" fontWeight="900" fill="#ffffff">
+          五界說（五界分類系統）
+        </text>
 
         {/* Right branch: YES -> Nuclear membrane? */}
-        <path d="M495 56 L515 56 L515 104" fill="none" stroke="#0284c7" strokeWidth="2.5" />
-        <rect x="524" y="64" width="62" height="22" rx="11" fill="#e0f2fe" />
-        <text x="555" y="79" textAnchor="middle" fontSize="12" fontWeight="900" fill="#0369a1">有細胞</text>
+        <path d="M495 56 L515 56 L515 114" fill="none" stroke="#0284c7" strokeWidth="2.5" />
+        <rect x="524" y="62" width="62" height="22" rx="11" fill="#e0f2fe" />
+        <text x="555" y="77" textAnchor="middle" fontSize="12" fontWeight="900" fill="#0369a1">有細胞</text>
 
-        <rect x="365" y="104" width="300" height="36" rx="18" fill="#0369a1" />
-        <text x="515" y="127" textAnchor="middle" fontSize="13" fontWeight="900" fill="#ffffff">
+        <rect x="368" y="114" width="294" height="34" rx="17" fill="#0369a1" />
+        <text x="515" y="136" textAnchor="middle" fontSize="13" fontWeight="900" fill="#ffffff">
           是否具有「核膜（細胞核）」？
         </text>
 
         {/* Prokaryote branch */}
-        <path d="M365 122 L292 122 L292 184" fill="none" stroke="#0891b2" strokeWidth="2.5" />
-        <rect x="235" y="138" width="114" height="22" rx="11" fill="#cffafe" />
-        <text x="292" y="153" textAnchor="middle" fontSize="12" fontWeight="900" fill="#155e75">無核膜（原核）</text>
+        <path d="M368 131 L286 131 L286 206" fill="none" stroke="#0891b2" strokeWidth="2.5" />
+        <rect x="229" y="154" width="114" height="22" rx="11" fill="#cffafe" />
+        <text x="286" y="169" textAnchor="middle" fontSize="12" fontWeight="900" fill="#155e75">無核膜（原核）</text>
 
-        <rect x="220" y="184" width="144" height="82" rx="12" fill="#ecfeff" stroke="#0891b2" strokeWidth="2.2" />
-        <text x="292" y="210" textAnchor="middle" fontSize="14" fontWeight="900" fill="#155e75">原核生物界</text>
-        <text x="292" y="232" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0e7490">單細胞、有細胞壁</text>
-        <text x="292" y="252" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0e7490">例：細菌、藍菌</text>
+        <rect x="218" y="206" width="136" height="82" rx="12" fill="#ecfeff" stroke="#0891b2" strokeWidth="2.2" />
+        <text x="286" y="232" textAnchor="middle" fontSize="14" fontWeight="900" fill="#155e75">原核生物界</text>
+        <text x="286" y="254" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0e7490">單細胞、有細胞壁</text>
+        <text x="286" y="274" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0e7490">例：細菌、藍菌</text>
 
         {/* Eukaryote branch */}
-        <path d="M515 140 L515 170" fill="none" stroke="#059669" strokeWidth="2.5" />
-        <rect x="440" y="148" width="150" height="22" rx="11" fill="#d1fae5" />
-        <text x="515" y="163" textAnchor="middle" fontSize="12" fontWeight="900" fill="#065f46">有核膜（真核生物）</text>
+        <path d="M515 148 L515 192" fill="none" stroke="#059669" strokeWidth="2.5" />
+        <rect x="440" y="156" width="150" height="22" rx="11" fill="#d1fae5" />
+        <text x="515" y="171" textAnchor="middle" fontSize="12" fontWeight="900" fill="#065f46">有核膜（真核生物）</text>
 
-        {/* 4 Eukaryote kingdoms horizontal bus */}
-        <path d="M388 184 L696 184 M515 170 L515 184" fill="none" stroke="#059669" strokeWidth="2" />
+        {/* 4 Eukaryote kingdoms horizontal bus — trimmed precisely to the outer stems (408..678) */}
+        <path d="M408 192 L678 192" fill="none" stroke="#059669" strokeWidth="2.2" strokeLinecap="round" />
         {[
-          { x: 378, title: '植物界', color: '#16a34a', bg: '#f0fdf4', l1: '多細胞・有壁', l2: '大多行光合' },
-          { x: 468, title: '真菌界', color: '#d97706', bg: '#fffbeb', l1: '有壁無葉綠體', l2: '吸收養分' },
-          { x: 558, title: '動物界', color: '#ea580c', bg: '#fff7ed', l1: '多細胞・無壁', l2: '攝食養分' },
-          { x: 648, title: '原生生物界', color: '#7c3aed', bg: '#f5f3ff', l1: '不屬前 3 界', l2: '藻/原動/原菌' },
+          { x: 366, title: '植物界', color: '#16a34a', bg: '#f0fdf4', l1: '多細胞・有壁', l2: '大多行光合' },
+          { x: 456, title: '真菌界', color: '#d97706', bg: '#fffbeb', l1: '有壁無葉綠體', l2: '吸收養分' },
+          { x: 546, title: '動物界', color: '#ea580c', bg: '#fff7ed', l1: '多細胞・無壁', l2: '攝食養分' },
+          { x: 636, title: '原生生物界', color: '#7c3aed', bg: '#f5f3ff', l1: '不屬前 3 界', l2: '藻/原動/原菌' },
         ].map((k) => (
           <g key={k.title}>
-            <line x1={k.x + 42} y1="184" x2={k.x + 42} y2="198" stroke={k.color} strokeWidth="2" />
-            <rect x={k.x} y="198" width="84" height="82" rx="10" fill={k.bg} stroke={k.color} strokeWidth="2" />
-            <text x={k.x + 42} y="222" textAnchor="middle" fontSize="13" fontWeight="900" fill={k.color}>{k.title}</text>
-            <text x={k.x + 42} y="245" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#334155">{k.l1}</text>
-            <text x={k.x + 42} y="264" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#334155">{k.l2}</text>
+            <line x1={k.x + 42} y1="192" x2={k.x + 42} y2="206" stroke={k.color} strokeWidth="2.2" />
+            <rect x={k.x} y="206" width="84" height="82" rx="10" fill={k.bg} stroke={k.color} strokeWidth="2" />
+            <text x={k.x + 42} y="230" textAnchor="middle" fontSize="13" fontWeight="900" fill={k.color}>{k.title}</text>
+            <text x={k.x + 42} y="253" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#334155">{k.l1}</text>
+            <text x={k.x + 42} y="272" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#334155">{k.l2}</text>
           </g>
         ))}
 
-        <text x="370" y="302" textAnchor="middle" fontSize="12" fontWeight="700" fill="#64748b">
-          📌 分類依據為細胞構造與養分獲得方式；原生生物界包含所有不屬植物、真菌、動物的真核生物
+        <text x="370" y="324" textAnchor="middle" fontSize="12" fontWeight="700" fill="#64748b">
+          📌 分類依據為細胞構造與養分獲得方式；虛線框內為五界說，病毒無細胞構造屬界外
         </text>
       </svg>
     </div>

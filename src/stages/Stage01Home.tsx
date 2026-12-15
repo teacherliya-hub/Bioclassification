@@ -83,7 +83,7 @@ export default function Stage01Home({ onComplete, onScore }: StageProps) {
             形形色色的<span className="text-emerald-700">生物分類</span>
           </h1>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            地球上已知的生物超過數百萬種。這趟 16 關探索將帶你學會林奈二名法、二分法檢索表，並依構造特徵認識五界生物的奧祕！
+            地球上已知的生物超過數百萬種。這趟 15 關探索將帶你學會林奈二名法、二分法檢索表，並依構造特徵認識五界生物的奧祕！
           </p>
         </div>
 

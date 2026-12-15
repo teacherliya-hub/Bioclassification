@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { GitBranch, CheckCircle2, AlertCircle } from 'lucide-react';
+import { GitBranch, CheckCircle2, AlertCircle, RotateCcw } from 'lucide-react';
 import { StageProps } from '../types';
 import { cn, playFeedbackSound } from '../lib/utils';
 import {
@@ -12,40 +12,46 @@ import {
 } from '../components/SharedUI';
 import { EXPERIMENT_3_1_INSECTS, InsectId, InsectSVG } from '../components/OriginalSVGs';
 
+type Dir = 'L' | 'R';
+
 interface TreeNode {
   question: string;
-  left: { label: string; next: TreeNode | InsectId };
-  right: { label: string; next: TreeNode | InsectId };
+  left: { dir: 'L'; label: string; next: TreeNode | InsectId };
+  right: { dir: 'R'; label: string; next: TreeNode | InsectId };
 }
 
 const KEY_TREE: TreeNode = {
   question: '第 1 層分類：觀察這隻昆蟲的背部，有斑紋嗎？',
   left: {
+    dir: 'L',
     label: '背上有斑紋',
     next: {
       question: '第 2 層分類：背上的斑紋是圓形點點嗎？',
-      left: { label: '圓斑紋', next: 'C' },
+      left: { dir: 'L', label: '圓斑紋', next: 'C' },
       right: {
+        dir: 'R',
         label: '非圓斑紋（斜條紋）',
         next: {
           question: '第 3 層分類：觀察步足，步足上有細毛嗎？',
-          left: { label: '步足有毛', next: 'B' },
-          right: { label: '步足無毛', next: 'D' },
+          left: { dir: 'L', label: '步足有毛', next: 'B' },
+          right: { dir: 'R', label: '步足無毛', next: 'D' },
         },
       },
     },
   },
   right: {
+    dir: 'R',
     label: '背上無斑紋',
     next: {
       question: '第 2 層分類：觀察步足，步足上有細毛嗎？',
-      left: { label: '步足有毛', next: 'A' },
+      left: { dir: 'L', label: '步足有毛', next: 'A' },
       right: {
+        dir: 'R',
         label: '步足無毛',
         next: {
           question: '第 3 層分類：觀察頭部觸角，觸角上有細毛嗎？',
-          left: { label: '觸角無毛', next: 'F' },
-          right: { label: '觸角有毛', next: 'E' },
+          left: { dir: 'L', label: '觸角無毛', next: 'F' },
+          right: { dir: 'R', label: '觸角有毛', next: 'E' },
         },
       },
     },
@@ -53,6 +59,328 @@ const KEY_TREE: TreeNode = {
 };
 
 const INSECT_ORDER: InsectId[] = ['C', 'B', 'D', 'A', 'F', 'E'];
+
+const INSECT_PATHS: Record<InsectId, string> = {
+  C: 'LL',
+  B: 'LRL',
+  D: 'LRR',
+  A: 'RL',
+  F: 'RRL',
+  E: 'RRR',
+};
+
+interface DiagramNode {
+  path: string;
+  label: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  parentPath: string;
+  leafId?: InsectId;
+}
+
+const DIAGRAM_NODES: DiagramNode[] = [
+  // Layer 1
+  { path: 'L', label: '背上有斑紋', x: 140, y: 80, w: 112, h: 32, parentPath: '' },
+  { path: 'R', label: '背上無斑紋', x: 140, y: 236, w: 112, h: 32, parentPath: '' },
+  // Layer 2
+  { path: 'LL', label: '圓斑紋', x: 294, y: 26, w: 136, h: 32, parentPath: 'L', leafId: 'C' },
+  { path: 'LR', label: '非圓斑紋（斜條紋）', x: 294, y: 108, w: 136, h: 32, parentPath: 'L' },
+  { path: 'RL', label: '步足有毛', x: 294, y: 190, w: 136, h: 32, parentPath: 'R', leafId: 'A' },
+  { path: 'RR', label: '步足無毛', x: 294, y: 272, w: 136, h: 32, parentPath: 'R' },
+  // Layer 3
+  { path: 'LRL', label: '步足有毛', x: 472, y: 80, w: 104, h: 32, parentPath: 'LR', leafId: 'B' },
+  { path: 'LRR', label: '步足無毛', x: 472, y: 136, w: 104, h: 32, parentPath: 'LR', leafId: 'D' },
+  { path: 'RRL', label: '觸角無毛', x: 472, y: 244, w: 104, h: 32, parentPath: 'RR', leafId: 'F' },
+  { path: 'RRR', label: '觸角有毛', x: 472, y: 300, w: 104, h: 32, parentPath: 'RR', leafId: 'E' },
+];
+
+const LEAF_NODES: { id: InsectId; path: string; y: number }[] = [
+  { id: 'C', path: 'LL', y: 26 },
+  { id: 'B', path: 'LRL', y: 80 },
+  { id: 'D', path: 'LRR', y: 136 },
+  { id: 'A', path: 'RL', y: 190 },
+  { id: 'F', path: 'RRL', y: 244 },
+  { id: 'E', path: 'RRR', y: 300 },
+];
+
+const ROOT_BOX = { x: 12, y: 156, w: 90, h: 36 };
+
+function getNodeByPath(path: string): { x: number; y: number; w: number; h: number } {
+  if (path === '') return ROOT_BOX;
+  return DIAGRAM_NODES.find((n) => n.path === path) || ROOT_BOX;
+}
+
+function InteractiveKeyDiagram({
+  currentPath,
+  wrongPath,
+  solvedInsects,
+  reviewInsect,
+  allSolved,
+  onPickBranch,
+  onSelectReview,
+}: {
+  currentPath: string;
+  wrongPath: string | null;
+  solvedInsects: Set<InsectId>;
+  reviewInsect: InsectId | null;
+  allSolved: boolean;
+  onPickBranch: (dir: Dir) => void;
+  onSelectReview: (id: InsectId) => void;
+}) {
+  const activeFullPath = allSolved ? (reviewInsect ? INSECT_PATHS[reviewInsect] : '') : currentPath;
+  const candidateLeft = !allSolved ? `${currentPath}L` : '';
+  const candidateRight = !allSolved ? `${currentPath}R` : '';
+
+  const isOnActivePath = (path: string) => {
+    if (!activeFullPath) return false;
+    return activeFullPath.startsWith(path);
+  };
+
+  const isOnWrongPath = (path: string) => {
+    if (!wrongPath) return false;
+    return wrongPath.startsWith(path);
+  };
+
+  const isInSubtree = (path: string) => {
+    if (allSolved) {
+      if (!reviewInsect) return true;
+      return INSECT_PATHS[reviewInsect].startsWith(path);
+    }
+    if (!currentPath) return true;
+    return path.startsWith(currentPath) || currentPath.startsWith(path);
+  };
+
+  return (
+    <div className="bg-slate-50/90 rounded-2xl p-3 sm:p-4 border border-violet-200/80 space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+        <p className="text-xs font-black text-violet-800">
+          🌿 實驗 3-1 完整二分叉檢索表（{allSolved ? '點選下方昆蟲或右側結果即可回放分類路徑' : '操作選項時即時高亮路徑，也可直接點擊紫框分支'}）
+        </p>
+        <div className="flex items-center gap-3 text-[11px] font-bold text-slate-500">
+          <span className="inline-flex items-center gap-1">
+            <span className="w-2.5 h-2.5 rounded-full bg-violet-600 inline-block" /> 目前路徑
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block" /> 已鑑定
+          </span>
+        </div>
+      </div>
+
+      <div className="overflow-x-auto">
+        <svg viewBox="0 0 742 346" className="w-full min-w-[620px] h-auto select-none" role="img" aria-label="實驗 3-1 完整互動二分叉檢索表">
+          <rect x="0" y="0" width="742" height="346" rx="12" fill="#ffffff" />
+
+          {/* Column layer headers */}
+          <text x="57" y="16" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#94a3b8">起點</text>
+          <text x="196" y="16" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#94a3b8">第 1 層：背部斑紋</text>
+          <text x="362" y="16" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#94a3b8">第 2 層：斑紋形狀／步足</text>
+          <text x="524" y="16" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#94a3b8">第 3 層：步足／觸角</text>
+          <text x="680" y="16" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#94a3b8">鑑定結果</text>
+
+          {/* Edges between decision nodes */}
+          {DIAGRAM_NODES.map((n) => {
+            const parent = getNodeByPath(n.parentPath);
+            const x1 = parent.x + parent.w;
+            const y1 = parent.y + parent.h / 2;
+            const x2 = n.x;
+            const y2 = n.y + n.h / 2;
+            const midX = (x1 + x2) / 2;
+            const onActive = isOnActivePath(n.path);
+            const onWrong = isOnWrongPath(n.path);
+            const isCand = n.path === candidateLeft || n.path === candidateRight;
+            const visible = isInSubtree(n.path) || onWrong;
+
+            let stroke = '#cbd5e1';
+            let strokeWidth = 2;
+            if (onWrong) {
+              stroke = '#e11d48';
+              strokeWidth = 3;
+            } else if (onActive) {
+              stroke = allSolved ? '#059669' : '#7c3aed';
+              strokeWidth = 3.2;
+            } else if (isCand) {
+              stroke = '#8b5cf6';
+              strokeWidth = 2.4;
+            }
+
+            return (
+              <path
+                key={`edge-${n.path}`}
+                d={`M ${x1} ${y1} H ${midX} V ${y2} H ${x2}`}
+                fill="none"
+                stroke={stroke}
+                strokeWidth={strokeWidth}
+                strokeDasharray={isCand && !onActive ? '5 3' : undefined}
+                opacity={visible ? 1 : 0.28}
+              />
+            );
+          })}
+
+          {/* Edges from terminal decision nodes to leaf boxes */}
+          {LEAF_NODES.map((leaf) => {
+            const src = getNodeByPath(leaf.path);
+            const x1 = src.x + src.w;
+            const y1 = src.y + src.h / 2;
+            const x2 = 626;
+            const onActive = activeFullPath === leaf.path;
+            const onWrong = wrongPath === leaf.path;
+            const isCand = leaf.path === candidateLeft || leaf.path === candidateRight;
+            const visible = isInSubtree(leaf.path) || onWrong;
+
+            let stroke = '#cbd5e1';
+            let strokeWidth = 2;
+            if (onWrong) {
+              stroke = '#e11d48';
+              strokeWidth = 3;
+            } else if (onActive) {
+              stroke = allSolved ? '#059669' : '#7c3aed';
+              strokeWidth = 3.2;
+            } else if (isCand) {
+              stroke = '#8b5cf6';
+              strokeWidth = 2.2;
+            }
+
+            return (
+              <line
+                key={`leaf-edge-${leaf.id}`}
+                x1={x1}
+                y1={y1}
+                x2={x2}
+                y2={y1}
+                stroke={stroke}
+                strokeWidth={strokeWidth}
+                strokeDasharray={isCand && !onActive ? '5 3' : undefined}
+                opacity={visible ? 1 : 0.28}
+              />
+            );
+          })}
+
+          {/* Root node */}
+          <rect
+            x={ROOT_BOX.x}
+            y={ROOT_BOX.y}
+            width={ROOT_BOX.w}
+            height={ROOT_BOX.h}
+            rx="10"
+            fill={allSolved ? '#059669' : '#5b21b6'}
+          />
+          <text x={ROOT_BOX.x + ROOT_BOX.w / 2} y={ROOT_BOX.y + 16} textAnchor="middle" fontSize="11.5" fontWeight="900" fill="#ffffff">
+            6 隻昆蟲
+          </text>
+          <text x={ROOT_BOX.x + ROOT_BOX.w / 2} y={ROOT_BOX.y + 30} textAnchor="middle" fontSize="10" fontWeight="700" fill="#e2e8f0">
+            樣本 A～F
+          </text>
+
+          {/* Decision nodes */}
+          {DIAGRAM_NODES.map((n) => {
+            const onActive = isOnActivePath(n.path);
+            const onWrong = isOnWrongPath(n.path);
+            const isCand = n.path === candidateLeft || n.path === candidateRight;
+            const visible = isInSubtree(n.path) || onWrong;
+            const dir = n.path.slice(-1) as Dir;
+
+            let fill = '#f8fafc';
+            let stroke = '#cbd5e1';
+            let textFill = '#334155';
+            let sw = 1.6;
+
+            if (onWrong) {
+              fill = '#fff1f2';
+              stroke = '#e11d48';
+              textFill = '#be123c';
+              sw = 2.4;
+            } else if (onActive) {
+              fill = allSolved ? '#059669' : '#7c3aed';
+              stroke = allSolved ? '#047857' : '#6d28d9';
+              textFill = '#ffffff';
+              sw = 2.2;
+            } else if (isCand) {
+              fill = '#f5f3ff';
+              stroke = '#7c3aed';
+              textFill = '#5b21b6';
+              sw = 2.2;
+            }
+
+            return (
+              <g
+                key={`node-${n.path}`}
+                opacity={visible ? 1 : 0.3}
+                className={isCand ? 'cursor-pointer' : undefined}
+                onClick={isCand ? () => onPickBranch(dir) : undefined}
+              >
+                <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="8" fill={fill} stroke={stroke} strokeWidth={sw} />
+                <text
+                  x={n.x + n.w / 2}
+                  y={n.y + 20}
+                  textAnchor="middle"
+                  fontSize="11.5"
+                  fontWeight="800"
+                  fill={textFill}
+                >
+                  {n.label}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Leaf result nodes (A-F) */}
+          {LEAF_NODES.map((leaf) => {
+            const solved = solvedInsects.has(leaf.id);
+            const onActive = activeFullPath === leaf.path;
+            const onWrong = wrongPath === leaf.path;
+            const isReview = allSolved && reviewInsect === leaf.id;
+            const visible = isInSubtree(leaf.path) || onWrong || solved;
+
+            let fill = '#f8fafc';
+            let stroke = '#cbd5e1';
+            let textFill = '#475569';
+            let sw = 1.8;
+
+            if (onWrong) {
+              fill = '#ffe4e6';
+              stroke = '#e11d48';
+              textFill = '#be123c';
+              sw = 2.5;
+            } else if (isReview || (allSolved && onActive)) {
+              fill = '#059669';
+              stroke = '#047857';
+              textFill = '#ffffff';
+              sw = 2.5;
+            } else if (solved) {
+              fill = '#ecfdf5';
+              stroke = '#10b981';
+              textFill = '#047857';
+              sw = 2;
+            }
+
+            return (
+              <g
+                key={`leaf-${leaf.id}`}
+                opacity={visible ? 1 : 0.35}
+                className={allSolved ? 'cursor-pointer' : undefined}
+                onClick={allSolved ? () => onSelectReview(leaf.id) : undefined}
+              >
+                <rect x="626" y={leaf.y} width="104" height="32" rx="10" fill={fill} stroke={stroke} strokeWidth={sw} />
+                <text
+                  x="678"
+                  y={leaf.y + 20}
+                  textAnchor="middle"
+                  fontSize="12.5"
+                  fontWeight="900"
+                  fill={textFill}
+                >
+                  {solved ? `✓ 昆蟲 ${leaf.id}` : `昆蟲 ${leaf.id}`}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    </div>
+  );
+}
 
 const TRAIT_CHOICES = [
   { id: 't1', label: '背上有無斑紋', valid: true },
@@ -70,8 +398,11 @@ export default function Stage03Dichotomous({ onComplete, onScore }: StageProps) 
   const [currentIdx, setCurrentIdx] = useState(0);
   const [node, setNode] = useState<TreeNode>(KEY_TREE);
   const [trail, setTrail] = useState<string[]>([]);
+  const [pathDirs, setPathDirs] = useState<Dir[]>([]);
+  const [wrongPath, setWrongPath] = useState<string | null>(null);
   const [solvedInsects, setSolvedInsects] = useState<Set<InsectId>>(new Set());
   const [keyError, setKeyError] = useState<string | null>(null);
+  const [reviewInsect, setReviewInsect] = useState<InsectId | null>('C');
 
   // Trait filter state
   const [pickedTraits, setPickedTraits] = useState<Set<string>>(new Set());
@@ -80,10 +411,21 @@ export default function Stage03Dichotomous({ onComplete, onScore }: StageProps) 
 
   const activeInsect = INSECT_ORDER[currentIdx];
   const allInsectsSolved = solvedInsects.size === INSECT_ORDER.length;
+  const currentPath = pathDirs.join('');
 
-  const chooseBranch = (branch: { label: string; next: TreeNode | InsectId }) => {
+  const resetCurrentWalk = () => {
+    setNode(KEY_TREE);
+    setTrail([]);
+    setPathDirs([]);
     setKeyError(null);
+    setWrongPath(null);
+  };
+
+  const chooseBranch = (branch: { dir: Dir; label: string; next: TreeNode | InsectId }) => {
+    setKeyError(null);
+    setWrongPath(null);
     const nextTrail = [...trail, branch.label];
+    const nextDirs = [...pathDirs, branch.dir];
     if (typeof branch.next === 'string') {
       if (branch.next === activeInsect) {
         playFeedbackSound(true);
@@ -91,21 +433,38 @@ export default function Stage03Dichotomous({ onComplete, onScore }: StageProps) 
         setSolvedInsects(nextSolved);
         onScore(`s3_insect_${activeInsect}`, true, 1);
         setTrail([]);
+        setPathDirs([]);
         setNode(KEY_TREE);
-        if (currentIdx < INSECT_ORDER.length - 1) {
-          setCurrentIdx(currentIdx + 1);
+        if (nextSolved.size === INSECT_ORDER.length) {
+          setReviewInsect(activeInsect);
+        } else {
+          // Jump to next unsolved insect
+          const nextUnsolvedIdx = INSECT_ORDER.findIndex((id, i) => i > currentIdx && !nextSolved.has(id));
+          if (nextUnsolvedIdx >= 0) {
+            setCurrentIdx(nextUnsolvedIdx);
+          } else {
+            const firstUnsolvedIdx = INSECT_ORDER.findIndex((id) => !nextSolved.has(id));
+            if (firstUnsolvedIdx >= 0) setCurrentIdx(firstUnsolvedIdx);
+          }
         }
       } else {
         playFeedbackSound(false);
         onScore(`s3_insect_${activeInsect}`, false);
-        setKeyError(`這條路徑會鑑定成昆蟲 ${branch.next}，請再仔細觀察左側樣本的斑紋、步足毛與觸角毛，重新選擇！`);
+        setWrongPath(nextDirs.join(''));
+        setKeyError(`剛才走的紅線路徑會鑑定成「昆蟲 ${branch.next}」，請再仔細觀察左側樣本的斑紋、步足毛與觸角毛，重新選擇！`);
         setTrail([]);
+        setPathDirs([]);
         setNode(KEY_TREE);
       }
     } else {
       setTrail(nextTrail);
+      setPathDirs(nextDirs);
       setNode(branch.next);
     }
+  };
+
+  const handleDiagramPick = (dir: Dir) => {
+    chooseBranch(dir === 'L' ? node.left : node.right);
   };
 
   const checkTraits = () => {
@@ -180,46 +539,79 @@ export default function Stage03Dichotomous({ onComplete, onScore }: StageProps) 
                 key={id}
                 type="button"
                 onClick={() => {
-                  setCurrentIdx(idx);
-                  setNode(KEY_TREE);
-                  setTrail([]);
-                  setKeyError(null);
+                  if (allInsectsSolved) {
+                    setReviewInsect(id);
+                  } else {
+                    setCurrentIdx(idx);
+                    resetCurrentWalk();
+                  }
                 }}
                 className={cn(
                   'w-8 h-8 rounded-lg font-black text-xs border transition-all',
-                  solvedInsects.has(id)
-                    ? 'bg-emerald-600 text-white border-emerald-600'
-                    : currentIdx === idx
-                      ? 'bg-violet-600 text-white border-violet-600'
-                      : 'bg-slate-50 text-slate-500 border-slate-200'
+                  allInsectsSolved && reviewInsect === id
+                    ? 'bg-emerald-700 text-white border-emerald-700 ring-2 ring-emerald-300'
+                    : solvedInsects.has(id)
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : currentIdx === idx
+                        ? 'bg-violet-600 text-white border-violet-600'
+                        : 'bg-slate-50 text-slate-500 border-slate-200'
                 )}
               >
-                {solvedInsects.has(id) ? '✓' : idx + 1}
+                {allInsectsSolved ? id : solvedInsects.has(id) ? '✓' : idx + 1}
               </button>
             ))}
           </div>
         </div>
 
+        {/* Full Interactive Dichotomous Key Diagram (always visible and synced live!) */}
+        <InteractiveKeyDiagram
+          currentPath={currentPath}
+          wrongPath={wrongPath}
+          solvedInsects={solvedInsects}
+          reviewInsect={reviewInsect}
+          allSolved={allInsectsSolved}
+          onPickBranch={handleDiagramPick}
+          onSelectReview={(id) => setReviewInsect(id)}
+        />
+
         {allInsectsSolved ? (
-          <div className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-2">
+          <div className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-3">
             <p className="text-lg font-black text-emerald-800 flex items-center justify-center gap-2">
               <CheckCircle2 size={22} /> 太棒了！你已透過二分叉檢索表成功鑑定出全部 6 隻昆蟲（A～F）！
             </p>
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-3">
-              {(['A', 'B', 'C', 'D', 'E', 'F'] as InsectId[]).map((id) => (
-                <div key={id} className="bg-white rounded-xl p-2 border border-emerald-100 text-center">
-                  <InsectSVG id={id} size={74} />
-                  <p className="text-xs font-black text-slate-800">昆蟲 {id}</p>
-                  <p className="text-[10px] text-slate-500">{EXPERIMENT_3_1_INSECTS[id].path.join(' → ')}</p>
-                </div>
-              ))}
+            <p className="text-xs font-bold text-emerald-700">
+              點選下方任一隻昆蟲卡片，即可在上方完整檢索表中高亮回放牠的分類路徑：
+            </p>
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 pt-1">
+              {(['A', 'B', 'C', 'D', 'E', 'F'] as InsectId[]).map((id) => {
+                const selected = reviewInsect === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setReviewInsect(id)}
+                    className={cn(
+                      'bg-white rounded-xl p-2 border-2 text-center transition-all flex flex-col items-center',
+                      selected
+                        ? 'border-emerald-600 ring-2 ring-emerald-200 shadow-sm'
+                        : 'border-emerald-100 hover:border-emerald-400'
+                    )}
+                  >
+                    <InsectSVG id={id} size={74} />
+                    <p className="text-xs font-black text-slate-800">昆蟲 {id}</p>
+                    <p className="text-[10px] text-slate-500 leading-tight mt-0.5">
+                      {EXPERIMENT_3_1_INSECTS[id].path.join(' → ')}
+                    </p>
+                  </button>
+                );
+              })}
             </div>
           </div>
         ) : (
           <div className="grid md:grid-cols-2 gap-6 items-center">
             <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col items-center space-y-3">
               <span className="text-xs font-black text-violet-700 bg-violet-100 px-3 py-1 rounded-full">
-                待鑑定未知樣本 #{currentIdx + 1}（目標：找出它是 A～F 中的哪一隻）
+                待鑑定未知樣本 #{currentIdx + 1}（目標：對照上方檢索表找出它是 A～F 中的哪一隻）
               </span>
               <InsectSVG id={activeInsect} size={185} />
               <p className="text-xs text-slate-500 text-center">
@@ -229,11 +621,20 @@ export default function Stage03Dichotomous({ onComplete, onScore }: StageProps) 
 
             <div className="space-y-4">
               {trail.length > 0 && (
-                <div className="flex flex-wrap items-center gap-1.5 text-xs font-black text-violet-700">
-                  <span>已選路徑：</span>
-                  {trail.map((step, i) => (
-                    <span key={i} className="px-2.5 py-1 rounded-md bg-violet-100">{step}</span>
-                  ))}
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-black text-violet-700">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span>已選路徑：</span>
+                    {trail.map((step, i) => (
+                      <span key={i} className="px-2.5 py-1 rounded-md bg-violet-100">{step}</span>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={resetCurrentWalk}
+                    className="inline-flex items-center gap-1 text-slate-500 hover:text-violet-700 font-bold"
+                  >
+                    <RotateCcw size={13} /> 重選此隻
+                  </button>
                 </div>
               )}
 

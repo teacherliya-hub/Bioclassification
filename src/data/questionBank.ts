@@ -124,14 +124,14 @@ export const COMPARISON_QUESTIONS: AuditedQuestion[] = [
 export const FINAL_QUESTIONS: AuditedQuestion[] = [
   {
     id: 'final_1',
-    question: '小美在植物圖鑑看到杜鵑花科（Ericaceae）的金毛杜鵑，學名為 Rhododendron oldhamii。她想搜尋與金毛杜鵑「同屬但不同種」的植物，應選擇哪種查詢條件？',
+    question: '小美在植物圖鑑看到杜鵑花科（Ericaceae）的金毛杜鵑，學名為 *Rhododendron oldhamii*。她想搜尋與金毛杜鵑「同屬但不同種」的植物，應選擇哪種查詢條件？',
     options: [
       '學名第一字為 Ericaceae',
-      '學名第二字為 oldhamii',
-      '學名第一字為 Rhododendron，且第二字不為 oldhamii',
-      '學名完全為 Rhododendron oldhamii',
+      '學名第二字為 *oldhamii*',
+      '學名第一字為 *Rhododendron*，且第二字不為 *oldhamii*',
+      '學名完全為 *Rhododendron oldhamii*',
     ],
-    answer: '學名第一字為 Rhododendron，且第二字不為 oldhamii',
+    answer: '學名第一字為 *Rhododendron*，且第二字不為 *oldhamii*',
     explanation: 'Ericaceae 是科名而非學名；學名由「屬名（第一字）＋種小名（第二字）」組成，同屬不同種即屬名相同、種小名不同。',
     hint: '⚠ 別搞混：Ericaceae 是科名，不是學名的一部分！',
     source: '113 會考（達 B 講義）',
@@ -140,7 +140,7 @@ export const FINAL_QUESTIONS: AuditedQuestion[] = [
   },
   {
     id: 'final_2',
-    question: '已知甲植物為百合科的 Lilium formosanum、乙植物為百合科的 Lilium longiflorum、丙植物為桃金孃科的 Syzygium formosanum。下列推論何者正確？',
+    question: '已知甲植物為百合科的 *Lilium formosanum*、乙植物為百合科的 *Lilium longiflorum*、丙植物為桃金孃科的 *Syzygium formosanum*。下列推論何者正確？',
     options: [
       '甲與丙種小名相同，因此屬於同一種',
       '甲與乙屬名相同，因此必同科、同目、同綱',

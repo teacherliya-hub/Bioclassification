@@ -28,10 +28,18 @@ export function loadProgress(): SavedProgress {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_PROGRESS;
     const parsed = JSON.parse(raw) as Partial<SavedProgress>;
+    const rawActive = parsed.activeTab || 'home';
+    const activeTab: StageId = rawActive === 'ai-challenge' ? 'submit' : rawActive;
+    const rawUnlocked = Array.isArray(parsed.unlockedTabs) && parsed.unlockedTabs.length > 0 ? parsed.unlockedTabs : ['home' as StageId];
+    const unlockedTabs = rawUnlocked.filter((id) => id !== 'ai-challenge');
+    if (unlockedTabs.length === 0) unlockedTabs.push('home');
+    const completedTabs = (Array.isArray(parsed.completedTabs) ? parsed.completedTabs : []).filter(
+      (id) => id !== 'ai-challenge'
+    );
     return {
-      activeTab: parsed.activeTab || 'home',
-      unlockedTabs: Array.isArray(parsed.unlockedTabs) && parsed.unlockedTabs.length > 0 ? parsed.unlockedTabs : ['home'],
-      completedTabs: Array.isArray(parsed.completedTabs) ? parsed.completedTabs : [],
+      activeTab,
+      unlockedTabs,
+      completedTabs,
       explorerScore: typeof parsed.explorerScore === 'number' ? parsed.explorerScore : 0,
       scoredIds: Array.isArray(parsed.scoredIds) ? parsed.scoredIds : [],
       attempts: parsed.attempts && typeof parsed.attempts === 'object' ? parsed.attempts : {},

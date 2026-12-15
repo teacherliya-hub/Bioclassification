@@ -82,6 +82,26 @@ export function WarningHintCard({ title = '⚠ 別搞混', children }: { title?:
   );
 }
 
+/**
+ * Renders inline *italic* segments as Latin scientific names using the `.scientific-name` class.
+ */
+export function ScientificText({ text }: { text: string }) {
+  const parts = text.split(/(\*[^*]+\*)/g);
+  return (
+    <>
+      {parts.map((part, idx) =>
+        part.startsWith('*') && part.endsWith('*') && part.length > 2 ? (
+          <em key={idx} className="scientific-name">
+            {part.slice(1, -1)}
+          </em>
+        ) : (
+          <React.Fragment key={idx}>{part}</React.Fragment>
+        )
+      )}
+    </>
+  );
+}
+
 // --- Fill in the Blank Group (matches bioecosystem2 scoring + sound UX) ---
 
 interface BlankInfo {

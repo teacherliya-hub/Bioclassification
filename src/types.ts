@@ -44,10 +44,9 @@ export const STAGE_TABS: StageTab[] = [
   { id: 'relay-animals', stageNum: 12, label: '12.動物圖鑑', shortTitle: '中繼站二：動物王國圖鑑', icon: 'PawPrint', color: 'bg-rose-600', textColor: 'text-rose-700', phase: '動物' },
   { id: 'comparison', stageNum: 13, label: '13.超級比一比', shortTitle: '生物分類超級比一比', icon: 'BarChart2', color: 'bg-purple-600', textColor: 'text-purple-700', phase: '終局' },
   { id: 'final', stageNum: 14, label: '14.總評量', shortTitle: '會考情境總評量', icon: 'Trophy', color: 'bg-yellow-500', textColor: 'text-yellow-700', phase: '終局' },
-  { id: 'ai-challenge', stageNum: 15, label: '15.AI挑戰', shortTitle: 'AI 科學家鑑定報告', icon: 'Bot', color: 'bg-indigo-600', textColor: 'text-indigo-700', phase: '終局' },
-  { id: 'submit', stageNum: 16, label: '16.上傳積分', shortTitle: '結算與上傳積分', icon: 'CheckCircle2', color: 'bg-slate-800', textColor: 'text-slate-800', phase: '終局' },
-  { id: 'organism-challenge', stageNum: 16, label: '生物歸位戰', shortTitle: '60秒限時照片速配', icon: 'Zap', color: 'bg-red-500', textColor: 'text-red-600', phase: '終局' },
-  { id: 'trait-challenge', stageNum: 16, label: '特徵神探', shortTitle: '60秒限時線索速配', icon: 'Target', color: 'bg-orange-500', textColor: 'text-orange-600', phase: '終局' },
+  { id: 'submit', stageNum: 15, label: '15.上傳積分', shortTitle: '結算與上傳積分', icon: 'CheckCircle2', color: 'bg-slate-800', textColor: 'text-slate-800', phase: '終局' },
+  { id: 'organism-challenge', stageNum: 15, label: '生物歸位戰', shortTitle: '60秒限時照片速配', icon: 'Zap', color: 'bg-red-500', textColor: 'text-red-600', phase: '終局' },
+  { id: 'trait-challenge', stageNum: 15, label: '特徵神探', shortTitle: '60秒限時線索速配', icon: 'Target', color: 'bg-orange-500', textColor: 'text-orange-600', phase: '終局' },
 ];
 
 export type ScoreHandler = (

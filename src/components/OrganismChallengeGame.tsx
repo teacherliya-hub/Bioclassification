@@ -3,10 +3,10 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Trophy, Clock, Zap, RefreshCw, Send, Loader2, CheckCircle2 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import {
-  ANIMAL_CATEGORIES,
+  ANIMAL_CATEGORY_COLUMNS,
   ANIMAL_ORGANISMS,
   GAME_ORGANISMS,
-  MICRO_PLANT_CATEGORIES,
+  MICRO_PLANT_CATEGORY_COLUMNS,
   MICRO_PLANT_ORGANISMS,
 } from '../data/organisms';
 import { OrganismCard, ScoreHandler } from '../types';
@@ -49,9 +49,9 @@ export default function OrganismChallengeGame({
     return GAME_ORGANISMS;
   }, [mode]);
 
-  const currentOptions = useMemo(() => {
-    if (!currentOrganism) return MICRO_PLANT_CATEGORIES;
-    return currentOrganism.group === 'micro-plant' ? MICRO_PLANT_CATEGORIES : ANIMAL_CATEGORIES;
+  const currentColumns = useMemo(() => {
+    if (!currentOrganism) return MICRO_PLANT_CATEGORY_COLUMNS;
+    return currentOrganism.group === 'micro-plant' ? MICRO_PLANT_CATEGORY_COLUMNS : ANIMAL_CATEGORY_COLUMNS;
   }, [currentOrganism]);
 
   const clearTimers = () => {
@@ -297,26 +297,59 @@ export default function OrganismChallengeGame({
                 </div>
 
                 <div className="space-y-4">
-                  <div className="grid grid-cols-2 gap-2.5">
-                    {currentOptions.map((cat) => {
-                      const isBad = incorrectSelections.includes(cat);
-                      return (
-                        <button
-                          key={cat}
-                          type="button"
-                          disabled={isBad}
-                          onClick={() => handleAnswer(cat)}
-                          className={cn(
-                            'px-3.5 py-3 rounded-xl border-2 font-black text-sm transition-all active:scale-95',
-                            isBad
-                              ? 'bg-rose-50 border-rose-200 text-rose-400 line-through cursor-not-allowed'
-                              : 'bg-white border-slate-200 text-slate-800 hover:border-red-500 hover:bg-red-50'
-                          )}
-                        >
-                          {cat}
-                        </button>
-                      );
-                    })}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+                    <div className="space-y-1.5">
+                      <p className="text-[11px] font-black text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg text-center">
+                        {currentColumns.leftTitle}
+                      </p>
+                      <div className="space-y-1.5">
+                        {currentColumns.left.map((cat) => {
+                          const isBad = incorrectSelections.includes(cat);
+                          return (
+                            <button
+                              key={cat}
+                              type="button"
+                              disabled={isBad}
+                              onClick={() => handleAnswer(cat)}
+                              className={cn(
+                                'w-full px-3 py-2.5 rounded-xl border-2 font-black text-xs sm:text-sm text-left transition-all active:scale-95',
+                                isBad
+                                  ? 'bg-rose-50 border-rose-200 text-rose-400 line-through cursor-not-allowed'
+                                  : 'bg-white border-slate-200 text-slate-800 hover:border-red-500 hover:bg-red-50'
+                              )}
+                            >
+                              {cat}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                    <div className="space-y-1.5">
+                      <p className="text-[11px] font-black text-blue-700 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-lg text-center">
+                        {currentColumns.rightTitle}
+                      </p>
+                      <div className="space-y-1.5">
+                        {currentColumns.right.map((cat) => {
+                          const isBad = incorrectSelections.includes(cat);
+                          return (
+                            <button
+                              key={cat}
+                              type="button"
+                              disabled={isBad}
+                              onClick={() => handleAnswer(cat)}
+                              className={cn(
+                                'w-full px-3 py-2.5 rounded-xl border-2 font-black text-xs sm:text-sm text-left transition-all active:scale-95',
+                                isBad
+                                  ? 'bg-rose-50 border-rose-200 text-rose-400 line-through cursor-not-allowed'
+                                  : 'bg-blue-50/40 border-blue-200/80 text-slate-800 hover:border-red-500 hover:bg-red-50'
+                              )}
+                            >
+                              {cat}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
                   </div>
                   <AnimatePresence>
                     {feedback && (

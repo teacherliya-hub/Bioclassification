@@ -5,6 +5,13 @@ import { OrganismCard, StageProps } from '../types';
 import { cn, playFeedbackSound, shuffleArray } from '../lib/utils';
 import { CompleteButton, SectionHeader } from './SharedUI';
 
+export interface CategoryColumns {
+  leftTitle: string;
+  left: string[];
+  rightTitle: string;
+  right: string[];
+}
+
 export default function ImageMatchRelay({
   title,
   subtitle,
@@ -12,6 +19,7 @@ export default function ImageMatchRelay({
   iconType,
   organisms,
   categories,
+  optionColumns,
   accentColor,
   qidPrefix,
   onComplete,
@@ -23,6 +31,7 @@ export default function ImageMatchRelay({
   iconType: 'micro-plant' | 'animal';
   organisms: OrganismCard[];
   categories: string[];
+  optionColumns?: CategoryColumns;
   accentColor: string;
   qidPrefix: string;
 }) {
@@ -31,7 +40,7 @@ export default function ImageMatchRelay({
   const [attemptsMap, setAttemptsMap] = useState<Record<string, number>>({});
   const [drawSeed, setDrawSeed] = useState(0);
 
-  // Spec 0-3: On wrong answer, show correct category + 1-sentence reason (3s or click "我知道了"), then push card to tail & reshuffle options
+  // Spec 0-3: On wrong answer, show correct category + 1-sentence reason (3s or click "我知道了"), then push card to tail
   const [wrongReview, setWrongReview] = useState<{
     card: OrganismCard;
     picked: string;
@@ -42,11 +51,12 @@ export default function ImageMatchRelay({
   const currentCard = queue[0] || null;
   const isFinished = queue.length === 0;
 
-  // Reshuffle options whenever a new card is drawn or a card returns (Spec 0-3)
+  // Fallback shuffled options only when optionColumns is not specified
   const displayedOptions = useMemo(() => {
+    if (optionColumns) return categories;
     return shuffleArray(categories);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [categories, drawSeed, currentCard?.id]);
+  }, [categories, optionColumns, drawSeed, currentCard?.id]);
 
   const dismissWrongAndRequeue = (card: OrganismCard) => {
     setWrongReview(null);
@@ -163,23 +173,75 @@ export default function ImageMatchRelay({
               </div>
 
               <div className="space-y-4">
-                <p className="text-sm font-black text-slate-600">請點選牠所屬的正確分類（每次重抽會重新排列選項）：</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {displayedOptions.map((cat) => (
-                    <button
-                      key={cat}
-                      type="button"
-                      disabled={!!wrongReview || !!correctToast}
-                      onClick={() => handleSelect(cat)}
-                      className={cn(
-                        'px-4 py-3.5 rounded-xl border-2 text-left font-bold text-sm transition-all active:scale-95',
-                        'bg-slate-50 border-slate-200 text-slate-800 hover:border-emerald-500 hover:bg-emerald-50/70 disabled:opacity-50'
-                      )}
-                    >
-                      {cat}
-                    </button>
-                  ))}
-                </div>
+                <p className="text-sm font-black text-slate-600">
+                  {optionColumns
+                    ? `請依課本順序點選正確分類（左側：${optionColumns.leftTitle}；右側：${optionColumns.rightTitle}）：`
+                    : '請點選牠所屬的正確分類（每次重抽會重新排列選項）：'}
+                </p>
+
+                {optionColumns ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
+                    <div className="space-y-2">
+                      <p className="text-xs font-black text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg text-center">
+                        {optionColumns.leftTitle}
+                      </p>
+                      <div className="space-y-2">
+                        {optionColumns.left.map((cat) => (
+                          <button
+                            key={cat}
+                            type="button"
+                            disabled={!!wrongReview || !!correctToast}
+                            onClick={() => handleSelect(cat)}
+                            className={cn(
+                              'w-full px-3.5 py-3 rounded-xl border-2 text-left font-bold text-sm transition-all active:scale-95',
+                              'bg-slate-50 border-slate-200 text-slate-800 hover:border-emerald-500 hover:bg-emerald-50/70 disabled:opacity-50'
+                            )}
+                          >
+                            {cat}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <p className="text-xs font-black text-blue-700 bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-lg text-center">
+                        {optionColumns.rightTitle}
+                      </p>
+                      <div className="space-y-2">
+                        {optionColumns.right.map((cat) => (
+                          <button
+                            key={cat}
+                            type="button"
+                            disabled={!!wrongReview || !!correctToast}
+                            onClick={() => handleSelect(cat)}
+                            className={cn(
+                              'w-full px-3.5 py-3 rounded-xl border-2 text-left font-bold text-sm transition-all active:scale-95',
+                              'bg-blue-50/40 border-blue-200/80 text-slate-800 hover:border-blue-500 hover:bg-blue-50 disabled:opacity-50'
+                            )}
+                          >
+                            {cat}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {displayedOptions.map((cat) => (
+                      <button
+                        key={cat}
+                        type="button"
+                        disabled={!!wrongReview || !!correctToast}
+                        onClick={() => handleSelect(cat)}
+                        className={cn(
+                          'px-4 py-3.5 rounded-xl border-2 text-left font-bold text-sm transition-all active:scale-95',
+                          'bg-slate-50 border-slate-200 text-slate-800 hover:border-emerald-500 hover:bg-emerald-50/70 disabled:opacity-50'
+                        )}
+                      >
+                        {cat}
+                      </button>
+                    ))}
+                  </div>
+                )}
 
                 <AnimatePresence mode="wait">
                   {correctToast && (

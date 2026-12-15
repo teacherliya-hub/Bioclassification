@@ -5,7 +5,7 @@ import confetti from 'canvas-confetti';
 import { FINAL_QUESTIONS } from '../data/questionBank';
 import { StageProps } from '../types';
 import { cn, playFeedbackSound } from '../lib/utils';
-import { WarningHintCard } from '../components/SharedUI';
+import { ScientificText, WarningHintCard } from '../components/SharedUI';
 
 export default function Stage14Final({ onComplete, onScore }: StageProps) {
   const [step, setStep] = useState(0);
@@ -60,7 +60,7 @@ export default function Stage14Final({ onComplete, onScore }: StageProps) {
 
         <div className="bg-amber-50 p-6 rounded-2xl border-2 border-amber-200 inline-block">
           <p className="text-amber-900 font-black text-2xl">🥇 官方認證生物分類大師 🥇</p>
-          <p className="text-xs text-amber-700 mt-1">已可解鎖：AI 鑑定報告、上傳積分與兩款 60 秒街機排行榜！</p>
+          <p className="text-xs text-amber-700 mt-1">已可解鎖：上傳積分與兩款 60 秒街機排行榜！</p>
         </div>
 
         <div className="pt-2">
@@ -69,7 +69,7 @@ export default function Stage14Final({ onComplete, onScore }: StageProps) {
             onClick={onComplete}
             className="bg-indigo-600 hover:bg-indigo-700 text-white px-10 py-4 rounded-2xl font-black text-lg shadow-lg transition-all active:scale-95 inline-flex items-center gap-2"
           >
-            <span>解鎖終局挑戰（AI 報告＋雙排行榜）</span>
+            <span>前往上傳積分（同步解鎖雙排行榜）</span>
             <ChevronRight size={20} />
           </button>
         </div>
@@ -98,7 +98,9 @@ export default function Stage14Final({ onComplete, onScore }: StageProps) {
       </div>
 
       <div className="bg-white p-7 sm:p-9 rounded-3xl shadow-sm border border-slate-200 space-y-6">
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 leading-relaxed">{current.question}</h2>
+        <h2 className="text-xl sm:text-2xl font-black text-slate-900 leading-relaxed">
+          <ScientificText text={current.question} />
+        </h2>
 
         <div className="space-y-3">
           {current.options.map((opt, idx) => {
@@ -131,7 +133,9 @@ export default function Stage14Final({ onComplete, onScore }: StageProps) {
                 >
                   {String.fromCharCode(65 + idx)}
                 </span>
-                <span className="flex-1">{opt}</span>
+                <span className="flex-1">
+                  <ScientificText text={opt} />
+                </span>
                 {isCorrectShown && <CheckCircle2 className="text-emerald-600 shrink-0" size={20} />}
                 {isBad && <AlertCircle className="text-rose-400 shrink-0" size={18} />}
               </button>
@@ -146,13 +150,15 @@ export default function Stage14Final({ onComplete, onScore }: StageProps) {
         )}
 
         {!justSolved && failCount >= 2 && current.hint && (
-          <WarningHintCard>{current.hint}</WarningHintCard>
+          <WarningHintCard>
+            <ScientificText text={current.hint} />
+          </WarningHintCard>
         )}
 
         {justSolved && (
           <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-4">
             <p className="text-sm font-bold text-emerald-950 leading-relaxed">
-              ✓ <strong>詳解：</strong>{current.explanation}
+              ✓ <strong>詳解：</strong><ScientificText text={current.explanation} />
             </p>
             <div className="flex justify-end">
               <button
