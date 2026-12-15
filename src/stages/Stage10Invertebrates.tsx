@@ -138,8 +138,8 @@ export default function Stage10Invertebrates({ onComplete, onScore }: StageProps
                   impDone ? 'border-emerald-400 bg-emerald-50/40' : 'border-slate-200'
                 )}
               >
-                <div className="aspect-[4/3] bg-slate-200 overflow-hidden">
-                  <img src={org.image} alt={m.name} className="w-full h-full object-cover" />
+                <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
+                  <img src={org.image} alt={m.name} className="w-full h-full object-contain" />
                 </div>
                 <div className="p-4 space-y-2.5 flex-1 flex flex-col justify-between">
                   <div>
@@ -215,7 +215,7 @@ export default function Stage10Invertebrates({ onComplete, onScore }: StageProps
             return (
               <div key={item.id} className="bg-white rounded-2xl overflow-hidden border border-amber-200 flex flex-col">
                 <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
-                  <img src={org.image} alt={item.name} className="w-full h-full object-cover" />
+                  <img src={org.image} alt={item.name} className="w-full h-full object-contain" />
                 </div>
                 <div className="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
                   <div>

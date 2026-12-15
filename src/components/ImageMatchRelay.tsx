@@ -147,7 +147,7 @@ export default function ImageMatchRelay({
                   <img
                     src={currentCard.image}
                     alt={currentCard.name}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain"
                   />
                   <div className="absolute bottom-2 right-2 bg-slate-900/75 text-white text-[10px] px-2.5 py-1 rounded-full backdrop-blur-sm">
                     {currentCard.license} · {currentCard.author}

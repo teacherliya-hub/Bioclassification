@@ -270,7 +270,7 @@ export default function Stage02Taxonomy({ onComplete, onScore }: StageProps) {
                 <img
                   src={org.image}
                   alt={org.name}
-                  className="w-24 h-20 object-cover rounded-xl shrink-0 border border-slate-200"
+                  className="w-28 h-20 object-contain bg-slate-100 rounded-xl shrink-0 border border-slate-200"
                 />
                 <div className="min-w-0">
                   <p className="font-black text-slate-900 text-sm">{org.name}</p>
@@ -407,7 +407,7 @@ export default function Stage02Taxonomy({ onComplete, onScore }: StageProps) {
               return (
                 <div key={item.id} className="rounded-xl overflow-hidden bg-white border border-slate-200 flex flex-col">
                   <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
-                    <img src={org.image} alt={org.name} className="w-full h-full object-cover" />
+                    <img src={org.image} alt={org.name} className="w-full h-full object-contain" />
                   </div>
                   <div className="p-2 text-center space-y-0.5">
                     <p className="font-black text-slate-900 text-xs">{org.name}</p>

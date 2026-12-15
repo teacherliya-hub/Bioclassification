@@ -288,7 +288,7 @@ export default function OrganismChallengeGame({
               <div className="grid md:grid-cols-2 gap-6 items-center">
                 <div className="bg-white p-4 rounded-2xl border border-slate-200 space-y-3 text-center">
                   <div className="aspect-[4/3] w-full rounded-xl overflow-hidden bg-slate-100">
-                    <img src={currentOrganism.image} alt={currentOrganism.name} className="w-full h-full object-cover" />
+                    <img src={currentOrganism.image} alt={currentOrganism.name} className="w-full h-full object-contain" />
                   </div>
                   <div>
                     <h3 className="text-2xl font-black text-slate-900">{currentOrganism.name}</h3>

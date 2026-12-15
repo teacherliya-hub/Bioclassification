@@ -341,8 +341,8 @@ export default function Stage11Vertebrates({ onComplete, onScore }: StageProps) 
                   mmDone ? 'border-emerald-400 bg-emerald-50/40' : 'border-slate-200'
                 )}
               >
-                <div className="aspect-[4/3] bg-slate-200 overflow-hidden relative">
-                  <img src={org.image} alt={m.label} className="w-full h-full object-cover" />
+                <div className="aspect-[4/3] bg-slate-100 overflow-hidden relative">
+                  <img src={org.image} alt={m.label} className="w-full h-full object-contain" />
                   <span className="absolute top-2 left-2 bg-slate-900/80 text-white text-xs font-black px-2.5 py-0.5 rounded-lg">
                     {m.label}
                   </span>

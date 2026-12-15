@@ -95,8 +95,8 @@ export default function Stage01Home({ onComplete, onScore }: StageProps) {
             { org: rhododendron, tag: '異種同名（圖 3-7）', caption: '玉山杜鵑（植物界・被子植物）' },
           ].map(({ org, tag, caption }) => (
             <div key={org.id} className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
-              <div className="aspect-[4/3] overflow-hidden bg-slate-200">
-                <img src={org.image} alt={org.name} className="w-full h-full object-cover" />
+              <div className="aspect-[4/3] overflow-hidden bg-slate-100">
+                <img src={org.image} alt={org.name} className="w-full h-full object-contain" />
               </div>
               <div className="p-3.5 space-y-1">
                 <span className="text-[11px] font-black text-emerald-700">{tag}</span>
