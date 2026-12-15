@@ -130,7 +130,7 @@ export default function Stage16Submit({
               type="text"
               value={school}
               onChange={(e) => setSchool(e.target.value)}
-              placeholder="例如：東興（不用填國中）"
+              placeholder="例如：前鎮（不用填國中）"
               className="w-full p-3.5 rounded-xl bg-slate-50 border-2 border-slate-200 font-bold"
             />
           </label>

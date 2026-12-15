@@ -406,7 +406,7 @@ export default function OrganismChallengeGame({
                     type="text"
                     value={school}
                     onChange={(e) => setSchool(e.target.value)}
-                    placeholder="學校簡稱（例：東興）"
+                    placeholder="學校簡稱（例：前鎮）"
                     className="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 font-bold text-sm"
                   />
                   <button
