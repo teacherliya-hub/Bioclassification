@@ -1,7 +1,11 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Trophy, CheckCircle2, ChevronRight, Loader2, AlertCircle, Settings2 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { getGasDeployUrl } from '../lib/storage';
+import {
+  getOrCreateSubmissionId,
+  SubmissionTracker,
+  submitToGas,
+} from '../lib/submitToGas';
 import { cn } from '../lib/utils';
 import { SectionHeader } from '../components/SharedUI';
 
@@ -18,6 +22,10 @@ export default function Stage16Submit({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const submissionTrackerRef = useRef<SubmissionTracker>({
+    fingerprint: null,
+    submissionId: null,
+  });
 
   const [showGasConfig, setShowGasConfig] = useState(false);
   const [customGasUrl, setCustomGasUrl] = useState(() => localStorage.getItem('GAS_DEPLOY_URL') || '');
@@ -29,29 +37,35 @@ export default function Stage16Submit({
   };
 
   const handleSubmit = async () => {
+    if (isSubmitting) return;
     setIsSubmitting(true);
     setError(null);
     try {
-      const scriptURL = getGasDeployUrl();
-      if (!scriptURL) {
-        throw new Error('尚未設定 Google Apps Script 部署網址（VITE_GAS_DEPLOY_URL）。老師可於 Vercel 環境變數或下方設定按鈕填入網址。');
-      }
-      await fetch(scriptURL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const submissionId = getOrCreateSubmissionId(submissionTrackerRef.current, {
+        type: 'score',
+        className,
+        seatNumber,
+        school,
+        score,
+      });
+      await submitToGas(
+        {
           type: 'score',
           className,
           seatNumber,
           school,
           score,
-        }),
-      });
+          submissionId,
+        },
+        {
+          missingUrlMessage:
+            '尚未設定 Google Apps Script 部署網址（VITE_GAS_DEPLOY_URL）。老師可於 Vercel 環境變數或下方設定按鈕填入網址。',
+        }
+      );
       setSubmitted(true);
       confetti({ particleCount: 140, spread: 70, origin: { y: 0.6 } });
     } catch (err: any) {
-      setError(err.message);
+      setError(err instanceof Error ? err.message : '成績尚未確認儲存，請再試一次；若持續失敗，請告訴老師。');
     } finally {
       setIsSubmitting(false);
     }

@@ -1,9 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Bot, CheckCircle2, AlertCircle, Loader2, Trophy, Send } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { AI_CASES } from '../data/aiCases';
 import { gradeClassificationReport, GradeResponse } from '../lib/gemini';
-import { getGasDeployUrl, loadAIDraft, saveAIDraft } from '../lib/storage';
+import { loadAIDraft, saveAIDraft } from '../lib/storage';
+import {
+  getOrCreateSubmissionId,
+  SubmissionTracker,
+  submitToGas,
+} from '../lib/submitToGas';
 import { StageProps } from '../types';
 import { cn } from '../lib/utils';
 import { SectionHeader } from '../components/SharedUI';
@@ -21,7 +26,12 @@ export default function Stage15AIChallenge({ onComplete, onScore }: StageProps) 
   const [school, setSchool] = useState('');
   const [classNum, setClassNum] = useState(1);
   const [seatNum, setSeatNum] = useState(1);
+  const [isSavingRecord, setIsSavingRecord] = useState(false);
   const [recordSaved, setRecordSaved] = useState(false);
+  const submissionTrackerRef = useRef<SubmissionTracker>({
+    fingerprint: null,
+    submissionId: null,
+  });
 
   useEffect(() => {
     setAnswer(loadAIDraft(currentCase.id));
@@ -54,18 +64,22 @@ export default function Stage15AIChallenge({ onComplete, onScore }: StageProps) 
   };
 
   const handleUploadAIRecord = async () => {
-    if (!result) return;
-    const scriptURL = getGasDeployUrl();
-    if (!scriptURL) {
-      setError('尚未設定 GAS 部署網址（VITE_GAS_DEPLOY_URL），無法寫入老師覆核試算表。');
-      return;
-    }
+    if (!result || isSavingRecord) return;
+    setIsSavingRecord(true);
+    setError(null);
     try {
-      await fetch(scriptURL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const submissionId = getOrCreateSubmissionId(submissionTrackerRef.current, {
+        type: 'ai',
+        school,
+        className: classNum,
+        seatNumber: seatNum,
+        caseId: currentCase.id,
+        answer,
+        score: result.score,
+        feedback: result.feedback,
+      });
+      await submitToGas(
+        {
           type: 'ai',
           school,
           className: classNum,
@@ -74,11 +88,18 @@ export default function Stage15AIChallenge({ onComplete, onScore }: StageProps) 
           answer,
           score: result.score,
           feedback: result.feedback,
-        }),
-      });
+          submissionId,
+        },
+        {
+          missingUrlMessage:
+            '尚未設定 GAS 部署網址（VITE_GAS_DEPLOY_URL），無法寫入老師覆核試算表。',
+        }
+      );
       setRecordSaved(true);
-    } catch {
-      setError('上傳 AI 紀錄失敗，請稍後再試。');
+    } catch (err: any) {
+      setError(err instanceof Error ? err.message : '成績尚未確認儲存，請再試一次；若持續失敗，請告訴老師。');
+    } finally {
+      setIsSavingRecord(false);
     }
   };
 
@@ -271,9 +292,11 @@ export default function Stage15AIChallenge({ onComplete, onScore }: StageProps) 
                   <button
                     type="button"
                     onClick={handleUploadAIRecord}
-                    className="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-black flex items-center justify-center gap-1.5 hover:bg-slate-800"
+                    disabled={isSavingRecord}
+                    className="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-black flex items-center justify-center gap-1.5 hover:bg-slate-800 disabled:opacity-50"
                   >
-                    <Send size={14} /> 傳送給老師覆核
+                    {isSavingRecord ? <Loader2 className="animate-spin" size={14} /> : <Send size={14} />}
+                    {isSavingRecord ? '上傳中...' : '傳送給老師覆核'}
                   </button>
                 </div>
               ) : (

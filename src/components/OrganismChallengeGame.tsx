@@ -11,7 +11,12 @@ import {
 } from '../data/organisms';
 import { OrganismCard, ScoreHandler } from '../types';
 import { cn, playFeedbackSound } from '../lib/utils';
-import { getGasDeployUrl } from '../lib/storage';
+import {
+  getOrCreateSubmissionId,
+  resetSubmissionTracker,
+  SubmissionTracker,
+  submitToGas,
+} from '../lib/submitToGas';
 import Leaderboard from './Leaderboard';
 
 type Mode = 'all' | 'micro-plant' | 'animal';
@@ -42,6 +47,11 @@ export default function OrganismChallengeGame({
   const gameTimerRef = useRef<number | null>(null);
   const qTimerRef = useRef<number | null>(null);
   const spawnTimeRef = useRef<number>(0);
+  const roundNonceRef = useRef<number>(0);
+  const submissionTrackerRef = useRef<SubmissionTracker>({
+    fingerprint: null,
+    submissionId: null,
+  });
 
   const pool = useMemo(() => {
     if (mode === 'micro-plant') return MICRO_PLANT_ORGANISMS;
@@ -124,6 +134,8 @@ export default function OrganismChallengeGame({
   }, [gameState, spawnKey]);
 
   const startGame = () => {
+    roundNonceRef.current += 1;
+    resetSubmissionTracker(submissionTrackerRef.current);
     setScore(0);
     setTimeLeft(60);
     setSubmitted(false);
@@ -175,29 +187,30 @@ export default function OrganismChallengeGame({
   };
 
   const handleSubmit = async () => {
+    if (isSubmitting) return;
     setIsSubmitting(true);
     setError(null);
     try {
-      const scriptURL = getGasDeployUrl();
-      if (!scriptURL) {
-        throw new Error('尚未設定 Google Apps Script 部署網址（VITE_GAS_DEPLOY_URL）。');
-      }
-      await fetch(scriptURL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'organism',
-          className: classNum,
-          seatNumber: seatNum,
-          school,
-          score,
-        }),
+      const submissionId = getOrCreateSubmissionId(submissionTrackerRef.current, {
+        round: roundNonceRef.current,
+        type: 'organism',
+        className: classNum,
+        seatNumber: seatNum,
+        school,
+        score,
+      });
+      await submitToGas({
+        type: 'organism',
+        className: classNum,
+        seatNumber: seatNum,
+        school,
+        score,
+        submissionId,
       });
       setSubmitted(true);
       confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
     } catch (err: any) {
-      setError(err.message);
+      setError(err instanceof Error ? err.message : '成績尚未確認儲存，請再試一次；若持續失敗，請告訴老師。');
     } finally {
       setIsSubmitting(false);
     }

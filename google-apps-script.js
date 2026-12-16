@@ -16,11 +16,48 @@
  * 4. 複製部署網址，於 Vercel 環境變數設定 VITE_GAS_DEPLOY_URL。
  */
 
+function ensureSubmissionIdHeader_(sheet, colIndex) {
+  if (sheet.getMaxColumns() < colIndex) {
+    sheet.insertColumnsAfter(sheet.getMaxColumns(), colIndex - sheet.getMaxColumns());
+  }
+  var headerCell = sheet.getRange(1, colIndex);
+  var currentHeader = String(headerCell.getValue() || "").trim();
+  if (!currentHeader) {
+    headerCell.setValue("提交編號");
+    headerCell.setFontWeight("bold");
+  }
+}
+
+function hasSubmissionId_(sheet, colIndex, submissionId) {
+  if (!submissionId) return false;
+  var lastRow = sheet.getLastRow();
+  if (lastRow < 2) return false;
+  var values = sheet.getRange(2, colIndex, lastRow - 1, 1).getValues();
+  for (var i = 0; i < values.length; i++) {
+    if (String(values[i][0] || "").trim() === submissionId) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function doPost(e) {
   var header = ContentService.MimeType.JSON;
+  var lock = LockService.getScriptLock();
+  var hasLock = false;
   try {
-    var jsonString = e.postData.contents;
+    var jsonString = e && e.postData ? e.postData.contents : "";
     var data = JSON.parse(jsonString);
+
+    try {
+      lock.waitLock(15000);
+      hasLock = true;
+    } catch (lockError) {
+      return ContentService.createTextOutput(
+        JSON.stringify({ status: "error", message: "無法取得寫入鎖定：" + lockError.toString() })
+      ).setMimeType(header);
+    }
+
     var ss = SpreadsheetApp.getActiveSpreadsheet();
 
     var type = data.type || "score";
@@ -28,9 +65,11 @@ function doPost(e) {
     var seatNumber = data.seatNumber || "";
     var school = data.school || "";
     var score = data.score !== undefined ? data.score : 0;
+    var submissionId = data.submissionId ? String(data.submissionId).trim() : "";
 
     if (type === "ai") {
       var aiSheetName = "AI挑戰紀錄";
+      var aiSubmissionCol = 10;
       var aiSheet = ss.getSheetByName(aiSheetName);
       if (!aiSheet) {
         aiSheet = ss.insertSheet(aiSheetName);
@@ -43,10 +82,20 @@ function doPost(e) {
           "學生原始作答",
           "AI分數",
           "AI評語",
-          "老師調整分數"
+          "老師調整分數",
+          "提交編號"
         ]);
-        aiSheet.getRange(1, 1, 1, 9).setFontWeight("bold");
+        aiSheet.getRange(1, 1, 1, aiSubmissionCol).setFontWeight("bold");
+      } else {
+        ensureSubmissionIdHeader_(aiSheet, aiSubmissionCol);
       }
+
+      if (hasSubmissionId_(aiSheet, aiSubmissionCol, submissionId)) {
+        return ContentService.createTextOutput(
+          JSON.stringify({ status: "success", duplicate: true })
+        ).setMimeType(header);
+      }
+
       aiSheet.appendRow([
         new Date(),
         school,
@@ -56,8 +105,11 @@ function doPost(e) {
         data.answer || "",
         score,
         data.feedback || "",
-        "" // 空白欄供老師覆核填寫
+        "", // 空白欄供老師覆核填寫
+        submissionId
       ]);
+      SpreadsheetApp.flush();
+
       return ContentService.createTextOutput(
         JSON.stringify({ status: "success", message: "AI 挑戰紀錄已寫入" })
       ).setMimeType(header);
@@ -70,14 +122,24 @@ function doPost(e) {
       sheetName = "特徵神探成績";
     }
 
+    var scoreSubmissionCol = 6;
     var sheet = ss.getSheetByName(sheetName);
     if (!sheet) {
       sheet = ss.insertSheet(sheetName);
-      sheet.appendRow(["提交時間", "班級", "座號", "學校", "分數"]);
-      sheet.getRange(1, 1, 1, 5).setFontWeight("bold");
+      sheet.appendRow(["提交時間", "班級", "座號", "學校", "分數", "提交編號"]);
+      sheet.getRange(1, 1, 1, scoreSubmissionCol).setFontWeight("bold");
+    } else {
+      ensureSubmissionIdHeader_(sheet, scoreSubmissionCol);
     }
 
-    sheet.appendRow([new Date(), className, seatNumber, school, score]);
+    if (hasSubmissionId_(sheet, scoreSubmissionCol, submissionId)) {
+      return ContentService.createTextOutput(
+        JSON.stringify({ status: "success", duplicate: true })
+      ).setMimeType(header);
+    }
+
+    sheet.appendRow([new Date(), className, seatNumber, school, score, submissionId]);
+    SpreadsheetApp.flush();
 
     return ContentService.createTextOutput(
       JSON.stringify({ status: "success", message: "成績已成功寫入：" + sheetName })
@@ -86,6 +148,10 @@ function doPost(e) {
     return ContentService.createTextOutput(
       JSON.stringify({ status: "error", message: error.toString() })
     ).setMimeType(header);
+  } finally {
+    if (hasLock) {
+      lock.releaseLock();
+    }
   }
 }
 
